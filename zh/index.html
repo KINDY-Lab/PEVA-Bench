@@ -21,9 +21,11 @@
     /* 中文排版微调 */
     body { line-height: 1.8; letter-spacing: .01em; }
     .abstract-text p { text-align: left; }
-    .hero-title-zh { font-size: clamp(2.2rem, 5.6vw, 3.9rem); font-weight: 800; letter-spacing: .02em; line-height: 1.15; margin: 0 0 10px; }
-    .hero-title-zh em { font-style: normal; color: var(--v); }
-    .hero-title-en { font-family: var(--serif); font-size: clamp(1.3rem, 2.6vw, 1.8rem); color: var(--ink-3); margin: 0 0 18px; }
+    .hero-title-zh { font-size: clamp(2.4rem, 6.4vw, 4.6rem); font-weight: 800; letter-spacing: .04em; line-height: 1.12; margin: 0 0 10px; color: #fff; text-shadow: 0 2px 30px rgba(0,0,0,.35); }
+    .hero-title-zh em { font-style: normal; background: linear-gradient(90deg,#f2a65a,#e06a4e 55%,#f2d88a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-title-en { font-family: var(--serif); font-style: italic; font-size: clamp(1.4rem, 2.8vw, 2rem); color: rgba(255,255,255,.7); margin: 0 0 18px; }
+    .section-title { font-family: var(--font); font-weight: 800; font-size: clamp(1.8rem, 3.4vw, 2.5rem); letter-spacing: .01em; }
+    .section-title em { font-style: normal; }
     .section-label { letter-spacing: .2em; }
   </style>
   <script src="../static/js/main.js" defer></script>
@@ -38,7 +40,15 @@
     <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
   </button>
   <div class="more-works-dropdown" id="moreWorksDropdown" role="menu">
-    <div class="dropdown-header">团队其他工作</div>
+    <div class="dropdown-header">KINDY Lab · 港中大（深圳）</div>
+    <a href="https://kindy-lab.github.io/Homepage/" target="_blank" rel="noopener" class="work-item" role="menuitem">
+      <span class="work-badge lab">LAB</span>
+      <div class="work-info"><strong>KINDY Lab 主页</strong><span>学前教育质量、儿童发展与 AI 评估</span></div>
+    </a>
+    <a href="https://kindy-lab.github.io/Homepage/projects/childmind-ai" target="_blank" rel="noopener" class="work-item" role="menuitem">
+      <span class="work-badge sys">SYSTEM</span>
+      <div class="work-info"><strong>童心智教 ChildMind AI</strong><span>已在深圳幼儿园使用的质量监测系统</span></div>
+    </a>
     <a href="https://qingyonghu.github.io/Interaction2Eval/" target="_blank" rel="noopener" class="work-item" role="menuitem">
       <span class="work-badge aied">AIED</span>
       <div class="work-info"><strong>When AI Meets Early Childhood Education</strong><span>用大模型评估幼儿园师幼互动质量</span></div>
@@ -76,10 +86,15 @@
 
 <!-- ===== 首屏 ===== -->
 <header class="hero" id="top">
+  <div class="hero-mosaic" id="heroMosaic" aria-hidden="true"></div>
+  <div class="hero-veil" aria-hidden="true"></div>
   <div class="container">
+    <a class="lab-strip" href="https://kindy-lab.github.io/Homepage/" target="_blank" rel="noopener" title="KINDY Lab · 香港中文大学（深圳）">
+      <img src="../static/images/lab/kindy-cuhksz-logo.webp" alt="香港中文大学（深圳）· 人文社科学院 · KINDY Lab" width="1400" height="169" />
+    </a>
     <div class="hero-badges">
       <span class="conf-badge">
-        <img src="../static/images/venue/iclr-logo.webp" alt="ICLR" width="73" height="22" />
+        <img src="../static/images/venue/iclr-logo.webp" alt="ICLR" width="80" height="24" />
         ICLR 2027 &nbsp;·&nbsp; 美国旧金山
       </span>
       <span class="accepted-chip">✓ 论文已录用</span>
@@ -95,9 +110,9 @@
       <a href="#authors">Zhuoyan Dai</a><sup>1</sup>,&ensp;
       <a href="#authors">Ying Yu</a><sup>1</sup>,&ensp;
       <a href="#authors">Yixuan Cheng</a><sup>1</sup>,&ensp;
-      <a href="#authors">Runke Huang</a><sup>1</sup>
+      <a href="#contact">Runke Huang</a><sup>1†</sup>
     </div>
-    <p class="hero-affil"><sup>1</sup> 香港中文大学（深圳）</p>
+    <p class="hero-affil"><sup>1</sup> 香港中文大学（深圳）&nbsp;·&nbsp; <sup>†</sup> 通讯作者</p>
 
     <div class="btn-row">
       <!-- TODO: 把 href="#" 换成 arXiv 链接 -->
@@ -116,20 +131,24 @@
       <a class="btn btn-light" href="#citation">BibTeX</a>
     </div>
     <p class="hero-note">数据集正在整理，之后会发布在 Hugging Face 上。</p>
-
-    <div class="venue-bar">
-      <img src="../static/images/venue/iclr2027-sf-moscone.webp" alt="ICLR 2027 举办地：旧金山 Moscone Center" width="1000" height="667" fetchpriority="low" />
-      <div class="venue-text">
-        <strong>ICLR 2027</strong>
-        <span>Moscone Center · 美国加州旧金山</span>
-      </div>
-    </div>
+    <a class="venue-chip" href="#venue">
+      <img src="../static/images/venue/iclr2027-sf-moscone.webp" alt="" width="40" height="40" />
+      <span><b>ICLR 2027</b> 见 · 旧金山 Moscone Center</span>
+    </a>
   </div>
 </header>
 
+<div class="model-strip" aria-label="参与评测的模型">
+  <p>参与评测的 15 个多模态模型</p>
+  <div class="marquee"><div class="marquee-track">
+    <span>GPT-5.5</span><span>GPT-5.6 Sol</span><span>Gemini 3.1 Pro</span><span>Claude Sonnet 5</span><span>Qwen3.8-Max</span><span>Qwen3.8-27B</span><span>Qwen3.5-35B</span><span>Qwen3.5-27B</span><span>Qwen3.5-9B</span><span>Qwen3.5-4B</span><span>Gemma4-31B</span><span>Gemma4-26B</span><span>Gemma4-12B</span><span>Gemma4-E4B</span><span>GLM-4.6V-Flash</span>
+    <span aria-hidden="true">GPT-5.5</span><span aria-hidden="true">GPT-5.6 Sol</span><span aria-hidden="true">Gemini 3.1 Pro</span><span aria-hidden="true">Claude Sonnet 5</span><span aria-hidden="true">Qwen3.8-Max</span><span aria-hidden="true">Qwen3.8-27B</span><span aria-hidden="true">Qwen3.5-35B</span><span aria-hidden="true">Qwen3.5-27B</span><span aria-hidden="true">Qwen3.5-9B</span><span aria-hidden="true">Qwen3.5-4B</span><span aria-hidden="true">Gemma4-31B</span><span aria-hidden="true">Gemma4-26B</span><span aria-hidden="true">Gemma4-12B</span><span aria-hidden="true">Gemma4-E4B</span><span aria-hidden="true">GLM-4.6V-Flash</span>
+  </div></div>
+</div>
+
 <!-- ===== 总览图 ===== -->
 <section class="teaser" id="teaser">
-  <div class="container">
+  <div class="container wide">
     <figure class="figure-card reveal">
       <img src="../static/images/figs/overview-1200.webp"
            srcset="../static/images/figs/overview-1200.webp 1200w, ../static/images/figs/overview.webp 2400w"
@@ -159,7 +178,7 @@
 <section id="abstract" class="bg-soft">
   <div class="container">
     <div class="section-header reveal">
-      <p class="section-label">摘要</p>
+      <p class="section-label"><span class="num">01</span>摘要</p>
       <h2 class="section-title">多模态大模型，能像专业评估员一样<br />评估一间真实的教室吗？</h2>
     </div>
     <div class="container narrow abstract-text reveal" style="padding:0">
@@ -200,13 +219,14 @@
 <section id="svj">
   <div class="container">
     <div class="section-header reveal">
-      <p class="section-label">核心问题</p>
-      <h2 class="section-title">同样是判错，原因可能完全不同</h2>
+      <p class="section-label"><span class="num">02</span>核心问题</p>
+      <h2 class="section-title">同样是判错，<em>原因可能完全不同</em></h2>
       <p class="section-subtitle">只看最终结论，我们只知道模型和评估员一致的比例，却不知道它是没看见，还是判错了。这两种问题，改进的办法也不一样。</p>
     </div>
     <div class="svj-criterion reveal">
-      <span class="tag">C006</span>
-      <p>幼儿能看到至少<u>五幅</u>配有文字标签的图片。</p>
+      <div class="svj-crit-top"><span class="scale">ECQRS-EC 评估量表</span><span>文字环境 · 50 条标准中的第 C006 条</span></div>
+      <div class="svj-crit-main"><span class="tag">标准</span><p>幼儿能看到至少<u>五幅</u>配有文字标签的图片。</p></div>
+      <p class="svj-crit-note">这是 PEVA-Bench 中的一条真实标准，来自评估员进班时使用的环境评估量表。它还有一条宽松版 C003，只要求<b>至少两幅</b>，所以同一间教室可能满足 C003、却不满足 C006。</p>
     </div>
     <div class="svj-grid">
       <div class="svj-card see reveal">
@@ -237,10 +257,10 @@
 
 <!-- ===== 交互示例 ===== -->
 <section id="explore" class="bg-soft">
-  <div class="container">
+  <div class="container wide">
     <div class="section-header reveal">
-      <p class="section-label">交互示例</p>
-      <h2 class="section-title">一百张照片里，真正有用的只有两张</h2>
+      <p class="section-label"><span class="num">03</span>交互示例</p>
+      <h2 class="section-title">一百张照片里，<em>真正有用的只有两张</em></h2>
       <p class="section-subtitle">每条标准都要对照班级的全部照片来判断，没有人告诉模型该看哪几张。选一个领域，看看专家找到的证据、读出的事实和最终判断。</p>
     </div>
     <div class="explore reveal">
@@ -250,6 +270,7 @@
         <p class="wall-foot">照片已做匿名化处理。高亮的是当前标准对应的专家证据照片。</p>
       </div>
       <div>
+        <div class="live-hint" id="liveHint"><span class="dot"></span><span class="txt">自动播放中 · 点击任一领域查看</span></div>
         <div class="domain-tabs" id="domainTabs" role="tablist" aria-label="领域"></div>
         <div class="crit-card" id="critCard" aria-live="polite"></div>
         <p class="explore-hint">对每一条标准，模型都要给出三样东西：<strong>判断标签</strong>、所依据的<strong>证据照片</strong>，以及从照片中读出的<strong>视觉事实</strong>。</p>
@@ -262,7 +283,7 @@
 <section id="benchmark">
   <div class="container">
     <div class="section-header reveal">
-      <p class="section-label">数据集</p>
+      <p class="section-label"><span class="num">04</span>数据集</p>
       <h2 class="section-title">来自专业评估量表，经过真实现场评估检验</h2>
       <p class="section-subtitle">我们从 ECQRS-EC 量表中选出 50 条可以通过照片判断的条目，由学前教育领域的专家改写成明确的判断规则，再用它们标注深圳 129 个班级的完整照片记录。</p>
     </div>
@@ -315,9 +336,9 @@
 
 <!-- ===== 排行榜 ===== -->
 <section id="leaderboard" class="bg-soft">
-  <div class="container">
+  <div class="container wide">
     <div class="section-header reveal">
-      <p class="section-label">排行榜</p>
+      <p class="section-label"><span class="num">05</span>排行榜</p>
       <h2 class="section-title">15 个模型，每个都要看完整份记录</h2>
       <p class="section-subtitle">全部 6,450 个实例上，各领域准确率与总体准确率（%），以及 Cohen's κ。点击列名可以排序。</p>
     </div>
@@ -339,8 +360,8 @@
 <section id="diagnosis">
   <div class="container">
     <div class="section-header reveal">
-      <p class="section-label">诊断分析</p>
-      <h2 class="section-title">模型到底错在哪一步？</h2>
+      <p class="section-label"><span class="num">06</span>诊断分析</p>
+      <h2 class="section-title">模型到底<em>错在哪一步？</em></h2>
       <p class="section-subtitle">我们逐步用专家的结果替换模型自己“看”的部分。每替换一步准确率回升多少，就说明这一步还有多大的提升空间。</p>
     </div>
 
@@ -443,6 +464,20 @@
   </div>
 </section>
 
+<!-- ===== 会议 ===== -->
+<section id="venue" style="padding:72px 0 0">
+  <div class="container">
+    <div class="venue-bar reveal">
+      <img src="../static/images/venue/iclr2027-sf-moscone.webp" alt="ICLR 2027 举办地：旧金山 Moscone Center" width="1000" height="667" loading="lazy" decoding="async" />
+      <div class="venue-text">
+        <small>论文已被录用</small>
+        <strong>ICLR 2027</strong>
+        <span>Moscone Center · 美国加州旧金山</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== 引用 ===== -->
 <section id="citation">
   <div class="container narrow">
@@ -477,12 +512,13 @@
       <p class="section-label">作者</p>
       <h2 class="section-title">研究团队</h2>
     </div>
+    <p style="text-align:center;margin:-28px 0 28px;color:var(--ink-3);font-size:.86rem"><span class="corr-mark">†</span> 通讯作者</p>
     <div class="authors-grid">
       <div class="author-card reveal"><div class="avatar" data-name="Xingming Li" data-grad="linear-gradient(135deg,#3b82c4,#1f4e8c)"></div><p class="author-name">Xingming Li</p><p class="author-affil">香港中文大学（深圳）</p></div>
       <div class="author-card reveal d1"><div class="avatar" data-name="Zhuoyan Dai" data-grad="linear-gradient(135deg,#e8a33c,#d9822b)"></div><p class="author-name">Zhuoyan Dai</p><p class="author-affil">香港中文大学（深圳）</p></div>
       <div class="author-card reveal d2"><div class="avatar" data-name="Ying Yu" data-grad="linear-gradient(135deg,#e06a4e,#b84a33)"></div><p class="author-name">Ying Yu</p><p class="author-affil">香港中文大学（深圳）</p></div>
       <div class="author-card reveal d3"><div class="avatar" data-name="Yixuan Cheng" data-grad="linear-gradient(135deg,#4caf7a,#2e8b5a)"></div><p class="author-name">Yixuan Cheng</p><p class="author-affil">香港中文大学（深圳）</p></div>
-      <div class="author-card reveal d3"><div class="avatar" data-name="Runke Huang" data-grad="linear-gradient(135deg,#7b5ea7,#3b82c4)"></div><p class="author-name">Runke Huang</p><p class="author-affil">香港中文大学（深圳）</p></div>
+      <div class="author-card corr reveal d3"><div class="avatar" data-name="Runke Huang" data-grad="linear-gradient(135deg,#7b5ea7,#3b82c4)"></div><p class="author-name">Runke Huang <span class="corr-mark">†</span></p><p class="author-affil">香港中文大学（深圳）</p></div>
     </div>
   </div>
 </section>
@@ -490,11 +526,24 @@
 <!-- ===== 联系 ===== -->
 <section id="contact">
   <div class="container narrow">
+    <div class="section-header reveal">
+      <p class="section-label">联系我们</p>
+      <h2 class="section-title">联系方式</h2>
+      <p class="section-subtitle">关于论文、数据集或后续发布的问题，欢迎联系通讯作者。</p>
+    </div>
     <div class="contact-card reveal">
-      <p>对论文、数据集有疑问，或者想在 AI 与学前教育方向合作，欢迎在 GitHub 上提 Issue，我们会尽快回复。</p>
-      <div class="contact-actions">
-        <a class="btn btn-dark" href="https://github.com/QingyongHu/PEVA-Bench/issues" target="_blank" rel="noopener">提交 Issue</a>
+      <div class="contact-person">
+        <div class="contact-avatar"><img src="../static/images/bio/runke-huang.webp" alt="Runke Huang" width="92" height="92" loading="lazy" decoding="async" /></div>
+        <div>
+          <p class="contact-name">黄润珂 Runke Huang</p>
+          <p class="contact-role">通讯作者 · 香港中文大学（深圳）KINDY Lab</p>
+          <a class="contact-email" href="mailto:runkehuang@cuhk.edu.cn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            runkehuang@cuhk.edu.cn
+          </a>
+        </div>
       </div>
+      <p class="contact-note">欢迎就 <strong>PEVA-Bench</strong>、<strong>PAJ</strong> 流程，或 AI 辅助学前教育评估方面的合作与我们联系。代码相关的问题可以直接在 <a href="https://github.com/QingyongHu/PEVA-Bench/issues" target="_blank" rel="noopener">GitHub</a> 上提 Issue。</p>
     </div>
   </div>
 </section>
@@ -504,6 +553,14 @@
   <p>全球访客</p>
   <div class="map-box">
     <!-- TODO: 粘贴与英文页相同的 mapmyvisitors 代码（注意使用 https://） -->
+  </div>
+</div>
+
+<!-- ===== 实验室 ===== -->
+<div class="lab-band">
+  <div class="container">
+    <a href="https://kindy-lab.github.io/Homepage/" target="_blank" rel="noopener"><img src="../static/images/lab/kindy-cuhksz-logo.webp" alt="香港中文大学（深圳）· 人文社科学院 · KINDY Lab" width="1400" height="169" loading="lazy" /></a>
+    <p>PEVA-Bench 来自香港中文大学（深圳）<strong style="color:#fff">KINDY Lab</strong>。实验室关注学前教育质量、儿童发展，以及用 AI 辅助教育评估。</p>
   </div>
 </div>
 

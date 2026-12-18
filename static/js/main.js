@@ -166,26 +166,69 @@ const tooltip = (() => {
   $$('.fill[data-pct]').forEach((n) => bio.observe(n));
 })();
 
+/* ===== Hero mosaic: classroom photos drift behind the title; a few "light up" as evidence ===== */
+(function initHeroMosaic() {
+  const box = $('#heroMosaic'); if (!box) return;
+  const names = ['ev_006', 'ev_007', 'ev_008', 'ev_013', 'ev_017', 'ev_018', 'ev_022', 'ev_023', 'ev_026a', 'ev_026b', 'ev_034a', 'ev_034b',
+    ...[1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53].map((i) => 'r' + String(i).padStart(2, '0'))];
+  const colors = ['#3b82c4', '#e8a33c', '#e06a4e', '#4caf7a', '#9b6fc8', '#d4a843'];
+  const build = () => {
+    const N = 14 * 8;
+    // deterministic shuffle so the layout is stable between visits
+    let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const pool = names.slice().sort(() => rnd() - .5);
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < N; i++) {
+      const d = document.createElement('div'); d.className = 'mt';
+      const img = document.createElement('img'); img.alt = ''; img.decoding = 'async';
+      img.src = `${BASE}static/images/thumbs/${pool[i % pool.length]}.webp`;
+      d.appendChild(img); frag.appendChild(d);
+    }
+    box.appendChild(frag);
+    requestAnimationFrame(() => box.classList.add('ready'));
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const tiles = $$('.mt', box);
+    // only light tiles that are roughly behind the visible hero
+    const visible = () => {
+      const hr = box.parentElement.getBoundingClientRect();
+      return tiles.filter((t) => { const r = t.getBoundingClientRect(); return r.top > hr.top + 40 && r.bottom < hr.bottom - 60 && r.left > 20 && r.right < innerWidth - 20; });
+    };
+    let k = 0;
+    setInterval(() => {
+      if (document.hidden || box.getBoundingClientRect().bottom < 0) return;
+      const v = visible(); if (!v.length) return;
+      for (let j = 0; j < 2; j++) {
+        const t = v[Math.floor(Math.random() * v.length)];
+        t.style.setProperty('--lc', colors[k++ % colors.length]);
+        t.classList.add('lit');
+        setTimeout(() => t.classList.remove('lit'), 2600);
+      }
+    }, 1500);
+  };
+  // load after the page itself so the background never delays first paint
+  if (document.readyState === 'complete') build(); else addEventListener('load', build);
+})();
+
 /* ===== Interactive classroom record ===== */
 (function initExplore() {
-  const wall = $('#wall'), tabs = $('#domainTabs'), card = $('#critCard');
+  const wall = $('#wall'), tabs = $('#domainTabs'), card = $('#critCard'), hint = $('#liveHint');
   if (!wall || !tabs || !card) return;
+  const DUR = 4200;
   const ev = ['008', '018', '017', '013', '026a', '026b', '034a', '034b', '007', '006', '022', '023'];
   const rest = [1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53]
     .map((i) => 'r' + String(i).padStart(2, '0'));
-  // place evidence photos at fixed, spread-out slots
   const slots = [3, 9, 14, 20, 26, 29, 35, 40, 44, 50, 55, 59];
   const order = []; let ri = 0;
   for (let i = 0; i < 63; i++) {
-    const s = slots.indexOf(i);
-    order.push(s >= 0 ? 'ev_' + ev[s] : rest[ri++]);
+    const sIdx = slots.indexOf(i);
+    order.push(sIdx >= 0 ? 'ev_' + ev[sIdx] : rest[ri++]);
   }
   const frag = document.createDocumentFragment();
   order.forEach((name) => {
     const d = document.createElement('div');
     d.className = 'tile'; d.dataset.name = name;
     const img = document.createElement('img');
-    img.src = `${BASE}static/images/photos/${name}.webp`;
+    img.src = `${BASE}static/images/thumbs/${name}.webp`;
     img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
     d.appendChild(img);
     if (name.startsWith('ev_')) {
@@ -200,9 +243,16 @@ const tooltip = (() => {
   frag.appendChild(more);
   wall.appendChild(frag);
 
-  function show(i) {
+  let cur = 0, timer = null, playing = false;
+  function show(i, fromAuto) {
+    cur = i;
     const d = DOMAINS[i];
-    $$('.domain-tab', tabs).forEach((b, j) => { b.classList.toggle('active', i === j); b.setAttribute('aria-selected', i === j); });
+    $$('.domain-tab', tabs).forEach((b, j) => {
+      b.classList.toggle('active', i === j); b.setAttribute('aria-selected', i === j);
+      b.classList.remove('playing');
+    });
+    const tab = $$('.domain-tab', tabs)[i];
+    if (playing) { void tab.offsetWidth; tab.classList.add('playing'); }
     const dc = `var(--d-${d.key})`, dt = `var(--d-${d.key}-t)`;
     card.style.setProperty('--dc', dc); card.style.setProperty('--dt', dt);
     wall.style.setProperty('--dc', dc);
@@ -211,6 +261,7 @@ const tooltip = (() => {
       <div class="crit-head"><h4>${d.name}</h4><span class="crit-id">${d.id} · ${d.form}</span></div>
       <div class="crit-body">
         <p class="crit-text">${d.text}</p>
+        <div class="ev-photos">${d.ev.map((x) => `<div class="ev-photo"><img src="${BASE}static/images/photos/ev_${x}.webp" data-full="${BASE}static/images/photos/ev_${x}.webp" alt="${T('Evidence photo', '证据照片')} #${x.slice(0, 3)}"><span>#${x.slice(0, 3)}</span></div>`).join('')}</div>
         <div class="crit-row"><span>${T('Evidence', '证据')}</span><div>${ids.map((x) => `<span class="ev-chip">#${x}</span>`).join('')}</div></div>
         <div class="crit-row"><span>${T('Facts', '事实')}</span><div>${d.facts.map(([id, f]) => `<span class="fact"><b>#${id}</b>${f}</span>`).join('')}</div></div>
         <div class="crit-row"><span>${T('Label', '标签')}</span><div>${d.label
@@ -218,29 +269,49 @@ const tooltip = (() => {
           : `<span class="pill bad">✕ ${T('Unsatisfied', '不满足')}</span>`}</div></div>
       </div>`;
     wall.classList.add('focus');
-    $$('.tile', wall).forEach((t) => t.classList.toggle('ev', d.ev.some((x) => t.dataset.name === 'ev_' + x)));
+    wall.classList.remove('scan'); void wall.offsetWidth; wall.classList.add('scan');
+    $$('.tile', wall).forEach((t) => t.classList.remove('ev'));
+    setTimeout(() => {
+      if (cur !== i) return;
+      $$('.tile', wall).forEach((t) => t.classList.toggle('ev', d.ev.some((x) => t.dataset.name === 'ev_' + x)));
+    }, fromAuto === 'init' ? 0 : 520);
   }
   DOMAINS.forEach((d, i) => {
     const b = document.createElement('button');
     b.className = 'domain-tab'; b.type = 'button'; b.setAttribute('role', 'tab');
-    b.style.setProperty('--dc', `var(--d-${d.key})`);
-    b.textContent = d.name;
-    b.addEventListener('click', () => { show(i); stopAuto(); });
+    b.style.setProperty('--dc', `var(--d-${d.key})`); b.style.setProperty('--dur', DUR + 'ms');
+    b.innerHTML = `${d.name}<span class="prog"></span>`;
+    b.addEventListener('click', () => { stopAuto(); show(i); });
     tabs.appendChild(b);
   });
-  show(0);
 
-  // gentle auto-advance until the visitor interacts
-  let timer = null, cur = 0;
-  const stopAuto = () => { if (timer) clearInterval(timer); timer = null; };
+  const setHint = () => {
+    if (!hint) return;
+    hint.classList.toggle('paused', !playing);
+    hint.querySelector('.txt').textContent = playing
+      ? T('Auto-playing · click any domain to explore', '自动播放中 · 点击任一领域查看')
+      : T('Paused · click a domain to switch', '已暂停 · 点击领域切换');
+  };
+  function startAuto() {
+    if (timer) return;
+    playing = true; setHint();
+    show(cur, 'auto');
+    timer = setInterval(() => show((cur + 1) % DOMAINS.length, 'auto'), DUR);
+  }
+  function stopAuto() {
+    if (timer) clearInterval(timer);
+    timer = null; playing = false; wall.dataset.touched = 1;
+    $$('.domain-tab', tabs).forEach((b) => b.classList.remove('playing'));
+    setHint();
+  }
+  show(0, 'init'); setHint();
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const io = new IntersectionObserver((en) => {
-      if (en[0].isIntersecting && timer === null && !wall.dataset.touched) {
-        timer = setInterval(() => { cur = (cur + 1) % DOMAINS.length; show(cur); }, 3800);
-      } else if (!en[0].isIntersecting) stopAuto();
-    }, { threshold: 0.4 });
+      if (en[0].isIntersecting && !wall.dataset.touched) startAuto();
+      else if (!en[0].isIntersecting && timer) { clearInterval(timer); timer = null; playing = false; }
+    }, { threshold: 0.35 });
     io.observe(wall);
-    [wall, tabs, card].forEach((n) => n.addEventListener('pointerdown', () => { wall.dataset.touched = 1; stopAuto(); }));
+    wall.addEventListener('pointerdown', stopAuto);
   }
 })();
 
@@ -458,19 +529,23 @@ const tooltip = (() => {
   });
 })();
 
-/* ===== Author photos: static/images/bio/<Full Name>.(jpg|png|jpeg|webp), else initials ===== */
+/* ===== Author photos =====
+   Looks in static/images/bio/ for, in order: <first-last>.webp/.jpg/.png, <firstlast>.jpg/.png, <First Last>.jpg/.png.
+   Falls back to initials. */
 (function initAvatars() {
-  const exts = ['jpg', 'png', 'jpeg', 'webp'];
   $$('.avatar[data-name]').forEach((box) => {
     const name = box.dataset.name;
+    const kebab = name.toLowerCase().replace(/\s+/g, '-');
+    const flat = name.toLowerCase().replace(/\s+/g, '');
+    const cands = [`${kebab}.webp`, `${kebab}.jpg`, `${kebab}.png`, `${flat}.jpg`, `${flat}.png`, `${name}.jpg`, `${name}.png`]
+      .map((f) => `${BASE}static/images/bio/${encodeURIComponent(f)}`);
     const initials = name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
-    const fallback = () => { box.innerHTML = `<div class="initials" style="background:${box.dataset.grad}">${initials}</div>`; };
+    box.innerHTML = `<div class="initials" style="background:${box.dataset.grad}">${initials}</div>`;
     let i = 0;
     const img = new Image();
     img.alt = name; img.decoding = 'async';
     img.onload = () => { box.innerHTML = ''; box.appendChild(img); };
-    img.onerror = () => { i++; if (i < exts.length) img.src = `${BASE}static/images/bio/${encodeURIComponent(name)}.${exts[i]}`; else fallback(); };
-    fallback();               // show initials immediately, swap when a photo loads
-    img.src = `${BASE}static/images/bio/${encodeURIComponent(name)}.${exts[0]}`;
+    img.onerror = () => { if (++i < cands.length) img.src = cands[i]; };
+    img.src = cands[0];
   });
 })();
