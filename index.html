@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seeing Is Not Judging · PEVA-Bench · ICLR 2027</title>
+  <meta name="description" content="PEVA-Bench: a benchmark for professional visual assessment. 6,450 expert decisions on 50 rating-scale criteria over the complete photo records of 129 preschool classrooms, validated against onsite ratings (91.0% agreement). ICLR 2027." />
+  <meta property="og:title" content="Seeing Is Not Judging · PEVA-Bench · ICLR 2027" />
+  <meta property="og:description" content="Can multimodal models assess a real environment the way a trained professional does? 15 MLLMs, 129 classrooms, 12,418 photos." />
+  <meta property="og:image" content="static/images/figs/overview-1200.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" hreflang="zh-CN" href="zh/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='26' height='26' rx='6' fill='%233b82c4'/%3E%3Crect x='34' y='4' width='26' height='26' rx='6' fill='%23e8a33c'/%3E%3Crect x='4' y='34' width='26' height='26' rx='6' fill='%23e06a4e'/%3E%3Crect x='34' y='34' width='26' height='26' rx='6' fill='%234caf7a'/%3E%3C/svg%3E" />
+
+  <link rel="preload" as="image" href="static/images/figs/overview-1200.webp" imagesrcset="static/images/figs/overview-1200.webp 1200w, static/images/figs/overview.webp 2400w" imagesizes="(max-width: 1120px) 100vw, 1080px" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="static/css/style.css" />
+  <script src="static/js/main.js" defer></script>
+</head>
+<body data-base="">
+
+<!-- ===== More Works ===== -->
+<div class="more-works">
+  <button class="more-works-btn" id="moreWorksBtn" aria-expanded="false" aria-controls="moreWorksDropdown">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    More Works
+    <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+  <div class="more-works-dropdown" id="moreWorksDropdown" role="menu">
+    <div class="dropdown-header">Our Group's Research</div>
+    <a href="https://qingyonghu.github.io/Interaction2Eval/" target="_blank" rel="noopener" class="work-item" role="menuitem">
+      <span class="work-badge aied">AIED</span>
+      <div class="work-info"><strong>When AI Meets Early Childhood Education</strong><span>LLMs as assessment teammates for teacher–child interaction</span></div>
+    </a>
+    <a href="https://qingyonghu.github.io/ENC-Bench/" target="_blank" rel="noopener" class="work-item" role="menuitem">
+      <span class="work-badge cvpr">CVPR</span>
+      <div class="work-info"><strong>ENC-Bench</strong><span>MLLMs on professional electronic navigational charts</span></div>
+    </a>
+    <a href="https://github.com/QingyongHu" target="_blank" rel="noopener" class="work-item" role="menuitem">
+      <span class="work-badge gh">GitHub</span>
+      <div class="work-info"><strong>More Projects</strong><span>All publications &amp; repositories</span></div>
+    </a>
+  </div>
+</div>
+
+<!-- ===== Nav ===== -->
+<nav class="nav" aria-label="Main">
+  <a class="nav-brand" href="#top">
+    <span class="nav-badge">ICLR 2027</span>
+    <span class="nav-title peva"><span class="l-p">P</span><span class="l-e">E</span><span class="l-v">V</span><span class="l-a">A</span><span class="l-rest">-Bench</span></span>
+  </a>
+  <div style="display:flex;align-items:center;">
+    <ul class="nav-links">
+      <li><a href="#abstract">Abstract</a></li>
+      <li><a href="#explore">Explore</a></li>
+      <li><a href="#benchmark">Benchmark</a></li>
+      <li><a href="#leaderboard">Leaderboard</a></li>
+      <li><a href="#diagnosis">Diagnosis</a></li>
+      <li><a href="#dataset">Dataset</a></li>
+      <li><a href="#citation">Cite</a></li>
+    </ul>
+    <a class="nav-lang" href="zh/" hreflang="zh-CN">中文</a>
+  </div>
+</nav>
+
+<!-- ===== Hero ===== -->
+<header class="hero" id="top">
+  <div class="container">
+    <div class="hero-badges">
+      <span class="conf-badge">
+        <!-- Replace with the official ICLR 2027 logo when available: static/images/venue/iclr-logo.webp -->
+        <img src="static/images/venue/iclr-logo.webp" alt="ICLR" width="73" height="22" />
+        ICLR 2027 &nbsp;·&nbsp; San Francisco
+      </span>
+      <span class="accepted-chip">✓ Accepted</span>
+    </div>
+
+    <p class="hero-eyebrow peva"><span class="l-p">P</span><span class="l-e">E</span><span class="l-v">V</span><span class="l-a">A</span><span class="l-rest">-Bench</span></p>
+    <h1 class="hero-title">Seeing Is Not <em>Judging</em></h1>
+    <p class="hero-subtitle">Evidence-Grounded Evaluation of Multimodal Models for Professional Preschool Environment Assessment</p>
+
+    <div class="hero-authors">
+      <a href="#authors">Xingming Li</a><sup>1</sup>,&ensp;
+      <a href="#authors">Zhuoyan Dai</a><sup>1</sup>,&ensp;
+      <a href="#authors">Ying Yu</a><sup>1</sup>,&ensp;
+      <a href="#authors">Yixuan Cheng</a><sup>1</sup>,&ensp;
+      <a href="#authors">Runke Huang</a><sup>1</sup>
+    </div>
+    <p class="hero-affil"><sup>1</sup> The Chinese University of Hong Kong, Shenzhen</p>
+
+    <div class="btn-row">
+      <!-- TODO: replace href="#" with the arXiv abstract URL, e.g. https://arxiv.org/abs/XXXX.XXXXX -->
+      <a class="btn btn-dark" href="#" id="paperLink">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        Paper (arXiv)
+      </a>
+      <a class="btn btn-light" href="https://github.com/QingyongHu/PEVA-Bench" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        Code
+      </a>
+      <span class="btn btn-soon" title="The dataset will be released on Hugging Face">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+        Dataset <span class="soon-tag">Coming soon</span>
+      </span>
+      <a class="btn btn-light" href="#citation">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.17 17q-1.37 0-2.27-.93Q4 15.13 4 13.5q0-1.82 1.04-3.66Q6.1 8 8.17 6.5l1.2 1.1q-1.23 1-1.97 2.05-.73 1.05-.83 2.03.42-.18.93-.18 1.17 0 1.93.76.77.76.77 1.94 0 1.2-.8 2T7.17 17zm9 0q-1.37 0-2.27-.93-.9-.94-.9-2.57 0-1.82 1.04-3.66Q15.1 8 17.17 6.5l1.2 1.1q-1.23 1-1.97 2.05-.73 1.05-.83 2.03.42-.18.93-.18 1.17 0 1.93.76.77.76.77 1.94 0 1.2-.8 2t-2.23.8z"/></svg>
+        BibTeX
+      </a>
+    </div>
+    <p class="hero-note">The dataset is being prepared for public release on Hugging Face.</p>
+
+    <div class="venue-bar">
+      <img src="static/images/venue/iclr2027-sf-moscone.webp" alt="Moscone Center, San Francisco — venue of ICLR 2027" width="1000" height="667" fetchpriority="low" />
+      <div class="venue-text">
+        <strong>ICLR 2027</strong>
+        <span>Moscone Center · San Francisco, California, USA</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== Teaser ===== -->
+<section class="teaser" id="teaser">
+  <div class="container">
+    <figure class="figure-card reveal">
+      <img src="static/images/figs/overview-1200.webp"
+           srcset="static/images/figs/overview-1200.webp 1200w, static/images/figs/overview.webp 2400w"
+           sizes="(max-width: 1120px) 100vw, 1080px"
+           data-full="static/images/figs/overview.webp"
+           width="2400" height="1350" fetchpriority="high"
+           alt="Overview of PEVA-Bench: 50 criteria in six domains judged against one complete photographic record of a classroom" />
+      <figcaption><strong>Overview of PEVA-Bench.</strong> All 50 criteria in six domains are judged against one complete photographic record of a classroom (center). Each card pairs a criterion with its expert evidence photos, visual facts, and label — the outputs a model must return. <em>Click any figure to view it at full resolution.</em></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== Stats ===== -->
+<section class="stats" aria-label="Dataset highlights">
+  <div class="container">
+    <div class="stats-grid reveal">
+      <div class="stat"><div class="stat-num" data-count="129">129</div><div class="stat-label">classrooms in 43 kindergartens</div></div>
+      <div class="stat"><div class="stat-num" data-count="12418">12,418</div><div class="stat-label">photographs, ~96 per classroom</div></div>
+      <div class="stat"><div class="stat-num" data-count="6450">6,450</div><div class="stat-label">expert-labeled decisions on 50 criteria</div></div>
+      <div class="stat"><div class="stat-num" data-count="91.0" data-dec="1" data-suffix="%">91.0%</div><div class="stat-label">agreement with independent onsite ratings</div></div>
+      <div class="stat"><div class="stat-num" data-count="15">15</div><div class="stat-label">multimodal models evaluated, 4B to frontier</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Abstract ===== -->
+<section id="abstract" class="bg-soft">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">Abstract</p>
+      <h2 class="section-title">Can multimodal models assess a real environment<br class="hide-sm" /> the way a trained professional does?</h2>
+    </div>
+    <div class="container narrow abstract-text reveal" style="padding:0">
+      <p>Professional assessment asks a model to decide, from the <strong>complete visual record of a site</strong>, whether each written criterion of a rating scale holds, and to justify every decision with evidence. This requires finding the few relevant views among about a hundred photographs and applying the conditions of quantity, accessibility, and relation that each criterion states. Existing benchmarks either supply the relevant views or leave the criterion implicit, and so cannot tell whether a model failed to <em>see</em> the evidence or failed to <em>judge</em> it.</p>
+      <p>We introduce <strong>PEVA-Bench</strong> (Preschool Environment Visual Assessment), built on a professional rating scale: <strong>6,450 expert decisions</strong> on 50 criteria over the complete photographic records of 129 classrooms, whose labels agree with independent onsite ratings on <strong>91.0%</strong> of decisions. Expert evidence and facts that can replace a model's own, together with criterion pairs that differ only in strictness, separate seeing from judging. Across fifteen models, the two fail in different ways. <strong>PAJ</strong> (Perceive, Aggregate, Judge) structures visual evidence and criterion application, improving eleven of the thirteen models tested by up to 21 Macro-F1 points.</p>
+    </div>
+
+    <div class="findings">
+      <div class="finding reveal" style="--accent:var(--p)">
+        <div class="finding-kicker">Seeing separates models</div>
+        <div class="finding-num">91.42 <small>vs 90.46</small></div>
+        <h3>A 4B model matches GPT-5.5 once it is given the expert's facts</h3>
+        <p>With expert facts, the 28-point spread among open-weight models narrows to 8.</p>
+      </div>
+      <div class="finding reveal d1" style="--accent:var(--v)">
+        <div class="finding-kicker">Judging limits the strongest</div>
+        <div class="finding-num">80%</div>
+        <h3>of GPT-5.5's errors involve applying the criterion</h3>
+        <p>98% of these credit a classroom with a criterion it does not meet: <em>criterion relaxation</em>.</p>
+      </div>
+      <div class="finding reveal d2" style="--accent:var(--e)">
+        <div class="finding-kicker">Boundaries challenge all</div>
+        <div class="finding-num">≤ 42%</div>
+        <h3>boundary accuracy on loose–strict criterion pairs</h3>
+        <p>No model tested tells a looser criterion from its stricter version reliably.</p>
+      </div>
+      <div class="finding reveal d3" style="--accent:var(--a)">
+        <div class="finding-kicker">The diagnosis helps</div>
+        <div class="finding-num">+21 <small>Macro-F1</small></div>
+        <h3>PAJ improves 11 of 13 models without expert input</h3>
+        <p>Gains are largest for models limited by seeing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Seeing vs Judging ===== -->
+<section id="svj">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">The core idea</p>
+      <h2 class="section-title">Same wrong verdict, two different failures</h2>
+      <p class="section-subtitle">A verdict score tells us how often a model agrees with an assessor. It cannot tell us whether the model failed to see or failed to judge — and the remedies differ.</p>
+    </div>
+    <div class="svj-criterion reveal">
+      <span class="tag">C006</span>
+      <p>Children can see at least <u>five</u> pictures paired with print labels.</p>
+    </div>
+    <div class="svj-grid">
+      <div class="svj-card see reveal">
+        <div class="svj-type">Seeing failure</div>
+        <h4>Misses the photos</h4>
+        <p>The labeled pictures sit in a few of ~96 photos. The model never finds the views that matter.</p>
+        <div class="svj-dots" aria-hidden="true"><span class="miss"></span><span class="miss"></span><span class="miss"></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="svj-verdict"><span>Verdict</span><span class="pill bad">✕ Wrong</span></div>
+      </div>
+      <div class="svj-card see reveal d1">
+        <div class="svj-type">Seeing failure</div>
+        <h4>Miscounts what it sees</h4>
+        <p>The model finds the right photos but misreads them, counting six labeled pictures where there are three.</p>
+        <div class="svj-dots" aria-hidden="true"><span class="hit"></span><span class="hit"></span><span class="hit"></span><span class="hit"></span><span class="hit"></span><span class="hit"></span></div>
+        <div class="svj-verdict"><span>Verdict</span><span class="pill bad">✕ Wrong</span></div>
+      </div>
+      <div class="svj-card judge reveal d2">
+        <div class="svj-type">Judging failure</div>
+        <h4>Counts three, accepts anyway</h4>
+        <p>The facts are right, but the model keeps the object and drops the condition. We call this <strong>criterion relaxation</strong>.</p>
+        <div class="svj-dots" aria-hidden="true"><span class="hit"></span><span class="hit"></span><span class="hit"></span><span class="miss"></span><span class="miss"></span></div>
+        <div class="svj-verdict"><span>Verdict</span><span class="pill bad">✕ Wrong</span></div>
+      </div>
+    </div>
+    <p class="svj-note reveal">A relaxed judge errs toward crediting the site — the one direction a self-assessment system cannot afford. PEVA-Bench measures each failure separately.</p>
+  </div>
+</section>
+
+<!-- ===== Explore ===== -->
+<section id="explore" class="bg-soft">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">Explore</p>
+      <h2 class="section-title">A hundred photos, two that matter</h2>
+      <p class="section-subtitle">Every criterion is judged against a classroom's complete record, with nothing marking which photos it concerns. Pick a domain to see the expert's evidence, facts, and label.</p>
+    </div>
+    <div class="explore reveal">
+      <div class="wall-wrap">
+        <div class="wall-head"><strong>Classroom photos</strong><span>sample of PEVA-Bench photos · a record averages 96</span></div>
+        <div class="wall" id="wall" aria-label="Sample classroom photos"></div>
+        <p class="wall-foot">Photos are anonymized. Highlighted tiles are the expert evidence for the selected criterion.</p>
+      </div>
+      <div>
+        <div class="domain-tabs" id="domainTabs" role="tablist" aria-label="Domains"></div>
+        <div class="crit-card" id="critCard" aria-live="polite"></div>
+        <p class="explore-hint">For each criterion a model must return the same three things: a <strong>label</strong>, the <strong>evidence</strong> images it rests on, and the <strong>facts</strong> read from them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Benchmark ===== -->
+<section id="benchmark">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">Benchmark</p>
+      <h2 class="section-title">Built on a professional rating scale, validated in the real world</h2>
+      <p class="section-subtitle">Domain experts turned 50 criteria of the ECQRS-EC scale into rules a photograph can decide, and applied them to complete records of 129 classrooms in Shenzhen.</p>
+    </div>
+    <figure class="figure-card reveal">
+      <img src="static/images/figs/pipeline-1200.webp"
+           srcset="static/images/figs/pipeline-1200.webp 1400w, static/images/figs/pipeline.webp 2800w"
+           sizes="(max-width: 1120px) 100vw, 1080px"
+           data-full="static/images/figs/pipeline.webp"
+           width="2800" height="863" loading="lazy" decoding="async"
+           alt="Construction pipeline of PEVA-Bench: raw data collection, organization and annotation, evidence grounding, quality control, resulting dataset" />
+      <figcaption><strong>Construction of PEVA-Bench.</strong> Classroom photographs are organized into complete records and labeled against the 50 criteria; a diagnostic subset is annotated with evidence images, minimal sufficient subsets, and source-attributed facts; quality control validates the labels against onsite ratings.</figcaption>
+    </figure>
+
+    <div class="bench-grid">
+      <div class="info-card reveal" style="--c:var(--p)">
+        <h4><span class="dot"></span>Dataset</h4>
+        <div class="kv"><span>Districts / kindergartens</span><b>7 / 43</b></div>
+        <div class="kv"><span>Classrooms</span><b>129</b></div>
+        <div class="kv"><span>Photographs</span><b>12,418</b></div>
+        <div class="kv"><span>Criteria / loose–strict pairs</span><b>50 / 12</b></div>
+        <div class="kv"><span>Instances</span><b>6,450</b></div>
+        <div class="kv"><span>Satisfied / Unsatisfied</span><b>3,514 / 2,936</b></div>
+        <div class="kv"><span>Diagnostic subset</span><b>500 instances</b></div>
+      </div>
+      <div class="info-card reveal d1" style="--c:var(--e)">
+        <h4><span class="dot"></span>Decision forms</h4>
+        <div class="bars">
+          <div class="bar-row"><span>Presence</span><div class="track"><div class="fill" data-pct="100" style="--c:var(--p)"></div></div><b>15</b></div>
+          <div class="bar-row"><span>Threshold</span><div class="track"><div class="fill" data-pct="100" style="--c:var(--e)"></div></div><b>15</b></div>
+          <div class="bar-row"><span>Conjunction</span><div class="track"><div class="fill" data-pct="46.7" style="--c:var(--v)"></div></div><b>7</b></div>
+          <div class="bar-row"><span>Absence</span><div class="track"><div class="fill" data-pct="86.7" style="--c:var(--a)"></div></div><b>13</b></div>
+        </div>
+        <p class="small">Accessibility to children is decisive in 15 criteria. Twelve pairs place a looser and a stricter requirement on the same evidence, e.g. ≥ 2 vs ≥ 5 labeled pictures.</p>
+      </div>
+      <div class="info-card reveal d2" style="--c:var(--a)">
+        <h4><span class="dot"></span>Six domains</h4>
+        <div class="domain-list">
+          <span style="--dc:var(--d-print);--dt:var(--d-print-t)">Print Environment</span>
+          <span style="--dc:var(--d-books);--dt:var(--d-books-t)">Books &amp; Reading</span>
+          <span style="--dc:var(--d-writing);--dt:var(--d-writing-t)">Emergent Writing</span>
+          <span style="--dc:var(--d-math);--dt:var(--d-math-t)">Mathematics</span>
+          <span style="--dc:var(--d-natmat);--dt:var(--d-natmat-t)">Natural Materials</span>
+          <span style="--dc:var(--d-natsci);--dt:var(--d-natsci-t)">Natural Science</span>
+        </div>
+        <p class="small"><strong>External validation.</strong> Labels agree with independent onsite ECQRS-EC ratings on 91.0% of instances (κ = 0.82), with κ above 0.70 in every domain. Two reviewers re-judging the diagnostic subset from photos alone agree on 90.8% (κ = 0.82).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Leaderboard ===== -->
+<section id="leaderboard" class="bg-soft">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">Leaderboard</p>
+      <h2 class="section-title">Fifteen models, one complete record each</h2>
+      <p class="section-subtitle">Accuracy (%) by domain and overall, with Cohen's κ, on all 6,450 instances. Click a column to sort.</p>
+    </div>
+    <div class="lb-wrap reveal">
+      <div class="lb-toolbar">
+        <div class="seg" id="lbFilter" role="group" aria-label="Filter models">
+          <button type="button" data-f="all" class="active">All</button>
+          <button type="button" data-f="c">Commercial</button>
+          <button type="button" data-f="o">Open-weight</button>
+        </div>
+        <span class="lb-note">Underlined = best in column · Rank by overall accuracy</span>
+      </div>
+      <div class="table-scroll"><table class="lb" id="lbTable"></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Diagnosis ===== -->
+<section id="diagnosis">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">Diagnosis</p>
+      <h2 class="section-title">Where do models fail?</h2>
+      <p class="section-subtitle">Oracle conditions replace a model's own seeing with the expert's, step by step. The accuracy each step recovers is the headroom at that stage.</p>
+    </div>
+
+    <div class="diag-grid">
+      <div class="chart-card reveal">
+        <h4>Give models the expert's seeing, and they converge</h4>
+        <p class="sub">Macro-F1 (%) on 447 diagnostic instances. Hover a line for a model's values.</p>
+        <div class="legend" id="oracleLegend"></div>
+        <div id="oracleChart"></div>
+      </div>
+      <div class="diag-text reveal d1">
+        <h3>Seeing separates the models</h3>
+        <p>Narrowing the record to the expert's evidence images raises Macro-F1 for every model. Replacing those images with the expert's facts helps small models most: <strong>+18 to +23 points</strong> for Qwen3.5 and Gemma4 models of 9B or fewer, and <strong>at most +0.76</strong> for commercial models.</p>
+        <div class="callout" style="--c:var(--p)">Under expert facts every model decides <strong>86–94%</strong> of instances correctly, and Qwen3.5-4B reaches <strong>91.42</strong> Macro-F1, alongside GPT-5.5 at 90.46.</div>
+        <p>Models accept a criterion once the object it names is in view: a random image set of the same size as a sufficient subset drops accuracy to <strong>31–56%</strong>.</p>
+      </div>
+    </div>
+
+    <div class="sub-block">
+      <h3 class="sub-title reveal">Judging limits the strongest</h3>
+      <p class="sub-lead reveal">In GPT-5.5's 702 errors, criterion application appears in 80%, and in 549 of the 562 such errors it credits an unmet criterion. Asked whether objects are sorted by a scientific property, it credits shells, pinecones, and stones sorted by kind.</p>
+      <div class="two-figs">
+        <figure class="figure-card reveal">
+          <img src="static/images/figs/error_analysis-1200.webp"
+               srcset="static/images/figs/error_analysis-1200.webp 1200w, static/images/figs/error_analysis.webp 2400w"
+               sizes="(max-width: 1020px) 100vw, 640px"
+               data-full="static/images/figs/error_analysis.webp"
+               width="2400" height="934" loading="lazy" decoding="async"
+               alt="Errors of GPT-5.5: share of each error type, and a representative criterion-application error" />
+          <figcaption><strong>Errors of GPT-5.5.</strong> (a) Share of each error type among 810 assignments to its 702 errors. (b) A representative criterion-application error.</figcaption>
+        </figure>
+        <figure class="figure-card reveal d1">
+          <img src="static/images/figs/boundary_gap-1200.webp"
+               srcset="static/images/figs/boundary_gap-1200.webp 1200w, static/images/figs/boundary_gap.webp 1600w"
+               sizes="(max-width: 1020px) 100vw, 420px"
+               data-full="static/images/figs/boundary_gap.webp"
+               width="1600" height="1095" loading="lazy" decoding="async"
+               alt="Loose-criterion accuracy, boundary accuracy and logical violation rate on 12 loose-strict criterion pairs" />
+          <figcaption><strong>Criterion boundaries.</strong> Loose-criterion accuracy reaches 80–93%, yet boundary accuracy peaks at 42.22%.</figcaption>
+        </figure>
+      </div>
+      <div class="callout reveal" style="--c:var(--v);margin-top:22px">Error rates follow what a criterion asks beyond the object: <strong>0%</strong> on presence and accessibility, 6% on counting thresholds, 10% on spatial scope, 17% on conjunctions, 19% on an object's function, and <strong>22%</strong> on relations between objects.</div>
+    </div>
+
+    <div class="sub-block" id="paj">
+      <h3 class="sub-title reveal">PAJ: Perceive, Aggregate, Judge</h3>
+      <p class="sub-lead reveal">Acting on the diagnosis, PAJ separates seeing from judging. It uses no expert evidence or facts.</p>
+      <div class="steps">
+        <div class="step reveal" style="--c:var(--p)"><div class="step-letter">P</div><h4>Perceive</h4><p>Describe each photograph independently with an observation checklist drawn from the rating scale.</p></div>
+        <div class="step reveal d1" style="--c:var(--e)"><div class="step-letter">A</div><h4>Aggregate</h4><p>Select the descriptions relevant to a criterion by its area mapping.</p></div>
+        <div class="step reveal d2" style="--c:var(--a)"><div class="step-letter">J</div><h4>Judge</h4><p>Check each atomic condition of the criterion against that text.</p></div>
+      </div>
+      <div class="diag-grid">
+        <div class="chart-card reveal">
+          <h4>PAJ raises accuracy for most open-weight models</h4>
+          <p class="sub">Sorted by gain. Hover a row for values.</p>
+          <div class="legend" id="pajLegend"></div>
+          <div id="pajChart"></div>
+        </div>
+        <div class="diag-text reveal d1">
+          <h3>Most of the headroom, recovered</h3>
+          <p>PAJ improves <strong>eleven of the thirteen</strong> models tested. Qwen3.5-9B and Qwen3.5-35B gain 21.01 and 18.79 Macro-F1 points, reaching 87.97 and 91.63 from their own per-image facts, against 91.10 and 89.34 from expert facts.</p>
+          <div class="callout" style="--c:var(--a)">Qwen3.5-4B and Gemma4-E4B approach the expert-fact level only when experts supply the facts, which places their bottleneck at <strong>perception itself</strong>.</div>
+          <p>PAJ also describes each photograph once and reuses the descriptions for every criterion, whereas direct assessment rereads the whole record.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-block" id="cases">
+      <h3 class="sub-title reveal" style="text-align:center">Case studies</h3>
+      <p class="sub-lead reveal" style="text-align:center;margin-left:auto;margin-right:auto">Model analyses next to the expert label, one per domain.</p>
+      <div class="case-tabs reveal" id="caseTabs" role="tablist"></div>
+      <div class="case-view figure-card reveal">
+        <img id="caseImg" src="static/images/figs/case_1-1200.webp" data-full="static/images/figs/case_1.webp"
+             width="1200" height="1249" loading="lazy" decoding="async" alt="Case study: Print Environment" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Dataset ===== -->
+<section id="dataset" class="bg-soft">
+  <div class="container">
+    <div class="soon-card reveal">
+      <div class="soon-badge"><span class="pulse"></span>Dataset · Coming soon</div>
+      <h3>PEVA-Bench will be released on Hugging Face</h3>
+      <p>We are preparing the anonymized classroom records, expert labels, and the diagnostic annotations for public release, together with the evaluation code.</p>
+      <div class="soon-list">
+        <span>12,418 anonymized photos</span>
+        <span>6,450 expert labels</span>
+        <span>Evidence sets &amp; sufficient subsets</span>
+        <span>Source-attributed visual facts</span>
+        <span>12 loose–strict criterion pairs</span>
+        <span>Evaluation &amp; PAJ code</span>
+      </div>
+      <div class="btn-row" style="margin:0">
+        <a class="btn btn-light" href="https://github.com/QingyongHu/PEVA-Bench" target="_blank" rel="noopener">★ Star on GitHub to get notified</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Citation ===== -->
+<section id="citation">
+  <div class="container narrow">
+    <div class="section-header reveal">
+      <p class="section-label">Citation</p>
+      <h2 class="section-title">Cite this work</h2>
+      <p class="section-subtitle">If you find PEVA-Bench useful in your research, please cite our paper.</p>
+    </div>
+    <div class="cite-card reveal">
+      <div class="cite-head">
+        <span>BibTeX</span>
+        <button class="copy-btn" id="copyBibtex" type="button">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copy</span>
+        </button>
+      </div>
+<pre class="bibtex" id="bibtex"><span class="k">@inproceedings</span>{li2027seeing,
+  <span class="f">title</span>     = {<span class="v">Seeing Is Not Judging: Evidence-Grounded Evaluation of
+               Multimodal Models for Professional Preschool Environment Assessment</span>},
+  <span class="f">author</span>    = {<span class="v">Li, Xingming and Dai, Zhuoyan and Yu, Ying and Cheng, Yixuan and Huang, Runke</span>},
+  <span class="f">booktitle</span> = {<span class="v">International Conference on Learning Representations (ICLR)</span>},
+  <span class="f">year</span>      = {<span class="v">2027</span>}
+}</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Authors ===== -->
+<section id="authors" class="bg-soft">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">Authors</p>
+      <h2 class="section-title">Research team</h2>
+    </div>
+    <!-- Photos load from static/images/bio/<Full Name>.jpg (or .png/.jpeg/.webp). Until then, initials are shown. -->
+    <div class="authors-grid">
+      <div class="author-card reveal"><div class="avatar" data-name="Xingming Li" data-grad="linear-gradient(135deg,#3b82c4,#1f4e8c)"></div><p class="author-name">Xingming Li</p><p class="author-affil">CUHK-Shenzhen</p></div>
+      <div class="author-card reveal d1"><div class="avatar" data-name="Zhuoyan Dai" data-grad="linear-gradient(135deg,#e8a33c,#d9822b)"></div><p class="author-name">Zhuoyan Dai</p><p class="author-affil">CUHK-Shenzhen</p></div>
+      <div class="author-card reveal d2"><div class="avatar" data-name="Ying Yu" data-grad="linear-gradient(135deg,#e06a4e,#b84a33)"></div><p class="author-name">Ying Yu</p><p class="author-affil">CUHK-Shenzhen</p></div>
+      <div class="author-card reveal d3"><div class="avatar" data-name="Yixuan Cheng" data-grad="linear-gradient(135deg,#4caf7a,#2e8b5a)"></div><p class="author-name">Yixuan Cheng</p><p class="author-affil">CUHK-Shenzhen</p></div>
+      <div class="author-card reveal d3"><div class="avatar" data-name="Runke Huang" data-grad="linear-gradient(135deg,#7b5ea7,#3b82c4)"></div><p class="author-name">Runke Huang</p><p class="author-affil">CUHK-Shenzhen</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section id="contact">
+  <div class="container narrow">
+    <div class="contact-card reveal">
+      <p>Questions about the paper, the benchmark, or collaboration on AI for early childhood education? Open an issue on GitHub and we will get back to you.</p>
+      <div class="contact-actions">
+        <a class="btn btn-dark" href="https://github.com/QingyongHu/PEVA-Bench/issues" target="_blank" rel="noopener">Open an issue</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Visitor map ===== -->
+<div class="visitor-map">
+  <p>Visitors around the world</p>
+  <div class="map-box">
+    <!-- TODO: paste the mapmyvisitors snippet generated for THIS page (https://mapmyvisitors.com). Use https://, not //. -->
+  </div>
+</div>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <strong style="color:var(--ink)">PEVA-Bench · Seeing Is Not Judging</strong>
+        <p>&copy; 2026 The Authors. Page design inspired by <a href="https://nerfies.github.io/" target="_blank" rel="noopener">Nerfies</a> and the Academic Project Page Template.</p>
+      </div>
+      <div class="footer-links">
+        <a class="footer-chip" href="https://iclr.cc/" target="_blank" rel="noopener">ICLR 2027</a>
+        <a class="footer-chip" href="https://github.com/QingyongHu/PEVA-Bench" target="_blank" rel="noopener">GitHub</a>
+        <a class="footer-chip" href="zh/">中文版</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

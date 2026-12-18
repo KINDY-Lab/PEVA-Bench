@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>看得见，不等于判得准 · PEVA-Bench · ICLR 2027</title>
+  <meta name="description" content="PEVA-Bench：用一套专业评估量表检验多模态大模型能否像受训评估员一样，根据完整的班级照片记录做出评估判断。129 个班级、12,418 张照片、6,450 个专家标注，与现场评估一致率 91.0%。ICLR 2027。" />
+  <meta property="og:title" content="看得见，不等于判得准 · PEVA-Bench · ICLR 2027" />
+  <meta property="og:description" content="多模态大模型能像专业评估员一样评估幼儿园班级环境吗？15 个模型，129 个班级，12,418 张照片。" />
+  <meta property="og:image" content="../static/images/figs/overview-1200.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" hreflang="en" href="../" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='26' height='26' rx='6' fill='%233b82c4'/%3E%3Crect x='34' y='4' width='26' height='26' rx='6' fill='%23e8a33c'/%3E%3Crect x='4' y='34' width='26' height='26' rx='6' fill='%23e06a4e'/%3E%3Crect x='34' y='34' width='26' height='26' rx='6' fill='%234caf7a'/%3E%3C/svg%3E" />
+
+  <link rel="preload" as="image" href="../static/images/figs/overview-1200.webp" imagesrcset="../static/images/figs/overview-1200.webp 1200w, ../static/images/figs/overview.webp 2400w" imagesizes="(max-width: 1120px) 100vw, 1080px" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="../static/css/style.css" />
+  <style>
+    /* 中文排版微调 */
+    body { line-height: 1.8; letter-spacing: .01em; }
+    .abstract-text p { text-align: left; }
+    .hero-title-zh { font-size: clamp(2.2rem, 5.6vw, 3.9rem); font-weight: 800; letter-spacing: .02em; line-height: 1.15; margin: 0 0 10px; }
+    .hero-title-zh em { font-style: normal; color: var(--v); }
+    .hero-title-en { font-family: var(--serif); font-size: clamp(1.3rem, 2.6vw, 1.8rem); color: var(--ink-3); margin: 0 0 18px; }
+    .section-label { letter-spacing: .2em; }
+  </style>
+  <script src="../static/js/main.js" defer></script>
+</head>
+<body data-base="../">
+
+<!-- ===== 更多工作 ===== -->
+<div class="more-works">
+  <button class="more-works-btn" id="moreWorksBtn" aria-expanded="false" aria-controls="moreWorksDropdown">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    更多工作
+    <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+  <div class="more-works-dropdown" id="moreWorksDropdown" role="menu">
+    <div class="dropdown-header">团队其他工作</div>
+    <a href="https://qingyonghu.github.io/Interaction2Eval/" target="_blank" rel="noopener" class="work-item" role="menuitem">
+      <span class="work-badge aied">AIED</span>
+      <div class="work-info"><strong>When AI Meets Early Childhood Education</strong><span>用大模型评估幼儿园师幼互动质量</span></div>
+    </a>
+    <a href="https://qingyonghu.github.io/ENC-Bench/" target="_blank" rel="noopener" class="work-item" role="menuitem">
+      <span class="work-badge cvpr">CVPR</span>
+      <div class="work-info"><strong>ENC-Bench</strong><span>多模态大模型读懂电子海图了吗</span></div>
+    </a>
+    <a href="https://github.com/QingyongHu" target="_blank" rel="noopener" class="work-item" role="menuitem">
+      <span class="work-badge gh">GitHub</span>
+      <div class="work-info"><strong>更多项目</strong><span>全部论文与代码仓库</span></div>
+    </a>
+  </div>
+</div>
+
+<!-- ===== 导航 ===== -->
+<nav class="nav" aria-label="主导航">
+  <a class="nav-brand" href="#top">
+    <span class="nav-badge">ICLR 2027</span>
+    <span class="nav-title peva"><span class="l-p">P</span><span class="l-e">E</span><span class="l-v">V</span><span class="l-a">A</span><span class="l-rest">-Bench</span></span>
+  </a>
+  <div style="display:flex;align-items:center;">
+    <ul class="nav-links">
+      <li><a href="#abstract">摘要</a></li>
+      <li><a href="#explore">交互示例</a></li>
+      <li><a href="#benchmark">数据集</a></li>
+      <li><a href="#leaderboard">排行榜</a></li>
+      <li><a href="#diagnosis">诊断分析</a></li>
+      <li><a href="#dataset">下载</a></li>
+      <li><a href="#citation">引用</a></li>
+    </ul>
+    <a class="nav-lang" href="../" hreflang="en">English</a>
+  </div>
+</nav>
+
+<!-- ===== 首屏 ===== -->
+<header class="hero" id="top">
+  <div class="container">
+    <div class="hero-badges">
+      <span class="conf-badge">
+        <img src="../static/images/venue/iclr-logo.webp" alt="ICLR" width="73" height="22" />
+        ICLR 2027 &nbsp;·&nbsp; 美国旧金山
+      </span>
+      <span class="accepted-chip">✓ 论文已录用</span>
+    </div>
+
+    <p class="hero-eyebrow peva"><span class="l-p">P</span><span class="l-e">E</span><span class="l-v">V</span><span class="l-a">A</span><span class="l-rest">-Bench</span></p>
+    <h1 class="hero-title-zh">看得见，不等于<em>判得准</em></h1>
+    <p class="hero-title-en">Seeing Is Not Judging</p>
+    <p class="hero-subtitle">面向专业幼儿园环境评估的多模态大模型证据化评测</p>
+
+    <div class="hero-authors">
+      <a href="#authors">Xingming Li</a><sup>1</sup>,&ensp;
+      <a href="#authors">Zhuoyan Dai</a><sup>1</sup>,&ensp;
+      <a href="#authors">Ying Yu</a><sup>1</sup>,&ensp;
+      <a href="#authors">Yixuan Cheng</a><sup>1</sup>,&ensp;
+      <a href="#authors">Runke Huang</a><sup>1</sup>
+    </div>
+    <p class="hero-affil"><sup>1</sup> 香港中文大学（深圳）</p>
+
+    <div class="btn-row">
+      <!-- TODO: 把 href="#" 换成 arXiv 链接 -->
+      <a class="btn btn-dark" href="#" id="paperLink">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        论文（arXiv）
+      </a>
+      <a class="btn btn-light" href="https://github.com/QingyongHu/PEVA-Bench" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        代码
+      </a>
+      <span class="btn btn-soon" title="数据集将发布在 Hugging Face">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+        数据集 <span class="soon-tag">即将发布</span>
+      </span>
+      <a class="btn btn-light" href="#citation">BibTeX</a>
+    </div>
+    <p class="hero-note">数据集正在整理，之后会发布在 Hugging Face 上。</p>
+
+    <div class="venue-bar">
+      <img src="../static/images/venue/iclr2027-sf-moscone.webp" alt="ICLR 2027 举办地：旧金山 Moscone Center" width="1000" height="667" fetchpriority="low" />
+      <div class="venue-text">
+        <strong>ICLR 2027</strong>
+        <span>Moscone Center · 美国加州旧金山</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 总览图 ===== -->
+<section class="teaser" id="teaser">
+  <div class="container">
+    <figure class="figure-card reveal">
+      <img src="../static/images/figs/overview-1200.webp"
+           srcset="../static/images/figs/overview-1200.webp 1200w, ../static/images/figs/overview.webp 2400w"
+           sizes="(max-width: 1120px) 100vw, 1080px"
+           data-full="../static/images/figs/overview.webp"
+           width="2400" height="1350" fetchpriority="high"
+           alt="PEVA-Bench 总览：六个领域的 50 条标准，都要依据同一个班级的完整照片记录来判断" />
+      <figcaption><strong>PEVA-Bench 总览。</strong>六个领域的 50 条标准，都要依据同一个班级的完整照片记录（中间）来判断。每张卡片给出一条标准，以及专家标注的证据照片、视觉事实和判断标签，这也是模型需要输出的内容。<em>点击图片可查看高清大图。</em></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== 数字 ===== -->
+<section class="stats" aria-label="数据集概况">
+  <div class="container">
+    <div class="stats-grid reveal">
+      <div class="stat"><div class="stat-num" data-count="129">129</div><div class="stat-label">个班级，来自 43 所幼儿园</div></div>
+      <div class="stat"><div class="stat-num" data-count="12418">12,418</div><div class="stat-label">张照片，每班平均约 96 张</div></div>
+      <div class="stat"><div class="stat-num" data-count="6450">6,450</div><div class="stat-label">个专家标注判断，覆盖 50 条标准</div></div>
+      <div class="stat"><div class="stat-num" data-count="91.0" data-dec="1" data-suffix="%">91.0%</div><div class="stat-label">与独立现场评估结果一致</div></div>
+      <div class="stat"><div class="stat-num" data-count="15">15</div><div class="stat-label">个多模态模型参与评测，从 4B 到前沿商用模型</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 摘要 ===== -->
+<section id="abstract" class="bg-soft">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">摘要</p>
+      <h2 class="section-title">多模态大模型，能像专业评估员一样<br />评估一间真实的教室吗？</h2>
+    </div>
+    <div class="container narrow abstract-text reveal" style="padding:0">
+      <p>专业评估员进班评估时，要对照量表上的每一条书面标准，判断它在这间教室里是否成立，并且说出依据。换成模型来做，它拿到的是一个班级的<strong>完整照片记录</strong>，大约一百张照片，没有任何标记告诉它哪几张和某条标准有关。它既要从中找到相关的那几张，又要按标准里写明的数量、可取用性、物品之间的关系等条件去判断。现有的评测要么直接把相关图片给到模型，要么标准写得很笼统，所以没法区分模型出错是因为<em>没看见</em>，还是<em>判错了</em>。</p>
+      <p>我们基于一套专业的幼儿园环境评估量表，构建了 <strong>PEVA-Bench</strong>（Preschool Environment Visual Assessment）：129 个班级的完整照片记录、50 条标准，共 <strong>6,450 个专家判断</strong>。这些标签和评估员现场打分的一致率达到 <strong>91.0%</strong>。我们还提供了专家标注的证据图片和视觉事实，可以替换模型自己“看”的结果；另有只在严格程度上不同的成对标准，用来单独检验“判”。在 15 个模型上的结果显示，“看”和“判”的失败方式并不一样。据此我们提出 <strong>PAJ</strong>（感知、汇总、判断）流程，在 13 个模型中有 11 个得到提升，最高提升 21 个 Macro-F1 点。</p>
+    </div>
+
+    <div class="findings">
+      <div class="finding reveal" style="--accent:var(--p)">
+        <div class="finding-kicker">“看”拉开差距</div>
+        <div class="finding-num">91.42 <small>对 90.46</small></div>
+        <h3>给出专家事实后，4B 小模型和 GPT-5.5 判得一样准</h3>
+        <p>开源模型之间原本 28 个点的准确率差距，缩小到 8 个点。</p>
+      </div>
+      <div class="finding reveal d1" style="--accent:var(--v)">
+        <div class="finding-kicker">“判”卡住强模型</div>
+        <div class="finding-num">80%</div>
+        <h3>GPT-5.5 的错误里，八成出在套用标准这一步</h3>
+        <p>其中 98% 是把不达标的情况判成达标，我们称之为“标准放宽”。</p>
+      </div>
+      <div class="finding reveal d2" style="--accent:var(--e)">
+        <div class="finding-kicker">分不清宽严</div>
+        <div class="finding-num">≤ 42%</div>
+        <h3>面对宽严成对的标准，没有模型能稳定区分</h3>
+        <p>该满足宽松版、不满足严格版的情况，最好的模型也只判对四成。</p>
+      </div>
+      <div class="finding reveal d3" style="--accent:var(--a)">
+        <div class="finding-kicker">对症下药</div>
+        <div class="finding-num">+21 <small>Macro-F1</small></div>
+        <h3>PAJ 让 13 个模型中的 11 个变好，不需要专家输入</h3>
+        <p>受限于“看”的模型，提升最明显。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 看 vs 判 ===== -->
+<section id="svj">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">核心问题</p>
+      <h2 class="section-title">同样是判错，原因可能完全不同</h2>
+      <p class="section-subtitle">只看最终结论，我们只知道模型和评估员一致的比例，却不知道它是没看见，还是判错了。这两种问题，改进的办法也不一样。</p>
+    </div>
+    <div class="svj-criterion reveal">
+      <span class="tag">C006</span>
+      <p>幼儿能看到至少<u>五幅</u>配有文字标签的图片。</p>
+    </div>
+    <div class="svj-grid">
+      <div class="svj-card see reveal">
+        <div class="svj-type">没看见</div>
+        <h4>漏掉了相关照片</h4>
+        <p>带文字标签的图片只出现在约 96 张照片中的几张里，模型没找到这几张。</p>
+        <div class="svj-dots" aria-hidden="true"><span class="miss"></span><span class="miss"></span><span class="miss"></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="svj-verdict"><span>结论</span><span class="pill bad">✕ 判错</span></div>
+      </div>
+      <div class="svj-card see reveal d1">
+        <div class="svj-type">没看清</div>
+        <h4>找到了，但数错了</h4>
+        <p>照片找对了，内容却读错了：明明只有三幅，模型数成了六幅。</p>
+        <div class="svj-dots" aria-hidden="true"><span class="hit"></span><span class="hit"></span><span class="hit"></span><span class="hit"></span><span class="hit"></span><span class="hit"></span></div>
+        <div class="svj-verdict"><span>结论</span><span class="pill bad">✕ 判错</span></div>
+      </div>
+      <div class="svj-card judge reveal d2">
+        <div class="svj-type">判错了</div>
+        <h4>数出三幅，照样算达标</h4>
+        <p>事实都读对了，但模型只认“有图片”，把“至少五幅”这个条件丢掉了。我们称之为<strong>标准放宽</strong>。</p>
+        <div class="svj-dots" aria-hidden="true"><span class="hit"></span><span class="hit"></span><span class="hit"></span><span class="miss"></span><span class="miss"></span></div>
+        <div class="svj-verdict"><span>结论</span><span class="pill bad">✕ 判错</span></div>
+      </div>
+    </div>
+    <p class="svj-note reveal">放宽标准的模型会倾向于给班级“加分”，而这恰恰是园所自评系统最不能出的错。PEVA-Bench 能把这几类错误分开来测。</p>
+  </div>
+</section>
+
+<!-- ===== 交互示例 ===== -->
+<section id="explore" class="bg-soft">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">交互示例</p>
+      <h2 class="section-title">一百张照片里，真正有用的只有两张</h2>
+      <p class="section-subtitle">每条标准都要对照班级的全部照片来判断，没有人告诉模型该看哪几张。选一个领域，看看专家找到的证据、读出的事实和最终判断。</p>
+    </div>
+    <div class="explore reveal">
+      <div class="wall-wrap">
+        <div class="wall-head"><strong>班级照片</strong><span>PEVA-Bench 照片示例 · 每班平均 96 张</span></div>
+        <div class="wall" id="wall" aria-label="班级照片示例"></div>
+        <p class="wall-foot">照片已做匿名化处理。高亮的是当前标准对应的专家证据照片。</p>
+      </div>
+      <div>
+        <div class="domain-tabs" id="domainTabs" role="tablist" aria-label="领域"></div>
+        <div class="crit-card" id="critCard" aria-live="polite"></div>
+        <p class="explore-hint">对每一条标准，模型都要给出三样东西：<strong>判断标签</strong>、所依据的<strong>证据照片</strong>，以及从照片中读出的<strong>视觉事实</strong>。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 数据集构建 ===== -->
+<section id="benchmark">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">数据集</p>
+      <h2 class="section-title">来自专业评估量表，经过真实现场评估检验</h2>
+      <p class="section-subtitle">我们从 ECQRS-EC 量表中选出 50 条可以通过照片判断的条目，由学前教育领域的专家改写成明确的判断规则，再用它们标注深圳 129 个班级的完整照片记录。</p>
+    </div>
+    <figure class="figure-card reveal">
+      <img src="../static/images/figs/pipeline-1200.webp"
+           srcset="../static/images/figs/pipeline-1200.webp 1400w, ../static/images/figs/pipeline.webp 2800w"
+           sizes="(max-width: 1120px) 100vw, 1080px"
+           data-full="../static/images/figs/pipeline.webp"
+           width="2800" height="863" loading="lazy" decoding="async"
+           alt="PEVA-Bench 构建流程：照片采集、整理与标注、证据标注、质量控制、最终数据集" />
+      <figcaption><strong>PEVA-Bench 的构建流程。</strong>班级照片先整理成完整记录，再按 50 条标准逐一标注；诊断子集额外标注了证据照片、最小充分证据集和对应到具体照片的视觉事实；最后通过和现场评估结果对比来检验标签质量。</figcaption>
+    </figure>
+
+    <div class="bench-grid">
+      <div class="info-card reveal" style="--c:var(--p)">
+        <h4><span class="dot"></span>数据规模</h4>
+        <div class="kv"><span>区 / 幼儿园</span><b>7 / 43</b></div>
+        <div class="kv"><span>班级</span><b>129</b></div>
+        <div class="kv"><span>照片</span><b>12,418</b></div>
+        <div class="kv"><span>标准 / 宽严成对标准</span><b>50 / 12 对</b></div>
+        <div class="kv"><span>评测实例</span><b>6,450</b></div>
+        <div class="kv"><span>满足 / 不满足</span><b>3,514 / 2,936</b></div>
+        <div class="kv"><span>诊断子集</span><b>500 个实例</b></div>
+      </div>
+      <div class="info-card reveal d1" style="--c:var(--e)">
+        <h4><span class="dot"></span>标准类型</h4>
+        <div class="bars">
+          <div class="bar-row"><span>是否存在</span><div class="track"><div class="fill" data-pct="100" style="--c:var(--p)"></div></div><b>15</b></div>
+          <div class="bar-row"><span>数量阈值</span><div class="track"><div class="fill" data-pct="100" style="--c:var(--e)"></div></div><b>15</b></div>
+          <div class="bar-row"><span>多条件同时满足</span><div class="track"><div class="fill" data-pct="46.7" style="--c:var(--v)"></div></div><b>7</b></div>
+          <div class="bar-row"><span>缺失或不足</span><div class="track"><div class="fill" data-pct="86.7" style="--c:var(--a)"></div></div><b>13</b></div>
+        </div>
+        <p class="small">其中 15 条的关键在于幼儿能否自己拿到。另有 12 对标准针对同一类证据，只是要求宽严不同，比如“至少 2 幅”和“至少 5 幅”带标签的图片。</p>
+      </div>
+      <div class="info-card reveal d2" style="--c:var(--a)">
+        <h4><span class="dot"></span>六个领域</h4>
+        <div class="domain-list">
+          <span style="--dc:var(--d-print);--dt:var(--d-print-t)">文字环境</span>
+          <span style="--dc:var(--d-books);--dt:var(--d-books-t)">图书与阅读</span>
+          <span style="--dc:var(--d-writing);--dt:var(--d-writing-t)">早期书写</span>
+          <span style="--dc:var(--d-math);--dt:var(--d-math-t)">数学</span>
+          <span style="--dc:var(--d-natmat);--dt:var(--d-natmat-t)">自然材料</span>
+          <span style="--dc:var(--d-natsci);--dt:var(--d-natsci-t)">自然科学</span>
+        </div>
+        <p class="small"><strong>外部检验。</strong>基于照片的标签与评估员独立进班打分的结果，在 91.0% 的实例上一致（κ = 0.82），每个领域的 κ 都在 0.70 以上。两位评审只看照片重新判断诊断子集，彼此一致率为 90.8%（κ = 0.82）。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 排行榜 ===== -->
+<section id="leaderboard" class="bg-soft">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">排行榜</p>
+      <h2 class="section-title">15 个模型，每个都要看完整份记录</h2>
+      <p class="section-subtitle">全部 6,450 个实例上，各领域准确率与总体准确率（%），以及 Cohen's κ。点击列名可以排序。</p>
+    </div>
+    <div class="lb-wrap reveal">
+      <div class="lb-toolbar">
+        <div class="seg" id="lbFilter" role="group" aria-label="筛选模型">
+          <button type="button" data-f="all" class="active">全部</button>
+          <button type="button" data-f="c">商用模型</button>
+          <button type="button" data-f="o">开源模型</button>
+        </div>
+        <span class="lb-note">下划线为该列最高 · 排名按总体准确率</span>
+      </div>
+      <div class="table-scroll"><table class="lb" id="lbTable"></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 诊断分析 ===== -->
+<section id="diagnosis">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">诊断分析</p>
+      <h2 class="section-title">模型到底错在哪一步？</h2>
+      <p class="section-subtitle">我们逐步用专家的结果替换模型自己“看”的部分。每替换一步准确率回升多少，就说明这一步还有多大的提升空间。</p>
+    </div>
+
+    <div class="diag-grid">
+      <div class="chart-card reveal">
+        <h4>把“看”交给专家，模型之间几乎拉平</h4>
+        <p class="sub">447 个诊断实例上的 Macro-F1（%）。鼠标悬停可查看具体数值。</p>
+        <div class="legend" id="oracleLegend"></div>
+        <div id="oracleChart"></div>
+      </div>
+      <div class="diag-text reveal d1">
+        <h3>“看”的能力拉开了模型差距</h3>
+        <p>只给模型专家挑出的证据照片，所有模型的 Macro-F1 都会上升。再把照片换成专家写好的事实，小模型受益最大：9B 及以下的 Qwen3.5 和 Gemma4 提升 <strong>18 到 23 个点</strong>，商用模型最多只提升 <strong>0.76 个点</strong>。</p>
+        <div class="callout" style="--c:var(--p)">有了专家事实，每个模型都能判对 <strong>86%–94%</strong> 的实例。Qwen3.5-4B 的 Macro-F1 达到 <strong>91.42</strong>，GPT-5.5 是 90.46。</div>
+        <p>模型往往一看到标准里提到的物品就判“满足”：随机给同样数量的照片，准确率会掉到 <strong>31%–56%</strong>。</p>
+      </div>
+    </div>
+
+    <div class="sub-block">
+      <h3 class="sub-title reveal">“判”的能力限制了最强的模型</h3>
+      <p class="sub-lead reveal">GPT-5.5 的 702 个错误中，80% 与套用标准有关；在 562 个这类错误里，有 549 个是把不达标判成了达标。比如标准要求“按科学属性分类”，它却把按种类摆放的贝壳、松果和石头也算了进去。</p>
+      <div class="two-figs">
+        <figure class="figure-card reveal">
+          <img src="../static/images/figs/error_analysis-1200.webp"
+               srcset="../static/images/figs/error_analysis-1200.webp 1200w, ../static/images/figs/error_analysis.webp 2400w"
+               sizes="(max-width: 1020px) 100vw, 640px"
+               data-full="../static/images/figs/error_analysis.webp"
+               width="2400" height="934" loading="lazy" decoding="async"
+               alt="GPT-5.5 的错误类型分布，以及一个典型的标准套用错误" />
+          <figcaption><strong>GPT-5.5 的错误分析。</strong>(a) 702 个错误共 810 次错误归类中各类型的占比；(b) 一个典型的标准套用错误。</figcaption>
+        </figure>
+        <figure class="figure-card reveal d1">
+          <img src="../static/images/figs/boundary_gap-1200.webp"
+               srcset="../static/images/figs/boundary_gap-1200.webp 1200w, ../static/images/figs/boundary_gap.webp 1600w"
+               sizes="(max-width: 1020px) 100vw, 420px"
+               data-full="../static/images/figs/boundary_gap.webp"
+               width="1600" height="1095" loading="lazy" decoding="async"
+               alt="12 对宽严标准上的宽松标准准确率、边界准确率和逻辑矛盾率" />
+          <figcaption><strong>宽严标准的边界。</strong>宽松版标准的准确率普遍在 80%–93%，但边界准确率最高只有 42.22%。</figcaption>
+        </figure>
+      </div>
+      <div class="callout reveal" style="--c:var(--v);margin-top:22px">标准在“有没有这个物品”之外要求得越多，错误率越高：只问是否存在、能否拿到时错误率为 <strong>0%</strong>；数量阈值 6%，空间范围 10%，多条件 17%，物品功能 19%，物品之间的关系（比如数字旁边摆上对应数量的实物）最高，为 <strong>22%</strong>。</div>
+    </div>
+
+    <div class="sub-block" id="paj">
+      <h3 class="sub-title reveal">PAJ：感知、汇总、判断</h3>
+      <p class="sub-lead reveal">根据上面的诊断，PAJ 把“看”和“判”拆开来做，全程不需要专家提供证据或事实。</p>
+      <div class="steps">
+        <div class="step reveal" style="--c:var(--p)"><div class="step-letter">P</div><h4>感知 Perceive</h4><p>按照量表整理出的观察清单，逐张描述每一张照片。</p></div>
+        <div class="step reveal d1" style="--c:var(--e)"><div class="step-letter">A</div><h4>汇总 Aggregate</h4><p>根据标准对应的区域，挑出相关照片的描述。</p></div>
+        <div class="step reveal d2" style="--c:var(--a)"><div class="step-letter">J</div><h4>判断 Judge</h4><p>把标准拆成若干个具体条件，逐条对照描述来判断。</p></div>
+      </div>
+      <div class="diag-grid">
+        <div class="chart-card reveal">
+          <h4>PAJ 让大多数开源模型判得更准</h4>
+          <p class="sub">按提升幅度排序。鼠标悬停可查看具体数值。</p>
+          <div class="legend" id="pajLegend"></div>
+          <div id="pajChart"></div>
+        </div>
+        <div class="diag-text reveal d1">
+          <h3>大部分提升空间被补了回来</h3>
+          <p>在测试的 13 个模型中，PAJ 让 <strong>11 个</strong>得到提升。Qwen3.5-9B 和 Qwen3.5-35B 分别提升 21.01 和 18.79 个 Macro-F1 点，仅靠自己生成的照片描述就达到 87.97 和 91.63，而使用专家事实时是 91.10 和 89.34。</p>
+          <div class="callout" style="--c:var(--a)">Qwen3.5-4B 和 Gemma4-E4B 只有在专家直接给出事实时才接近这个水平，说明它们的瓶颈在<strong>感知本身</strong>。</div>
+          <p>PAJ 每张照片只描述一次，所有标准共用这些描述；直接评估则每判断一条标准都要把全部照片重新看一遍。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-block" id="cases">
+      <h3 class="sub-title reveal" style="text-align:center">案例</h3>
+      <p class="sub-lead reveal" style="text-align:center;margin-left:auto;margin-right:auto">每个领域一个案例，对比模型的分析与专家标签（图中为论文原文英文）。</p>
+      <div class="case-tabs reveal" id="caseTabs" role="tablist"></div>
+      <div class="case-view figure-card reveal">
+        <img id="caseImg" src="../static/images/figs/case_1-1200.webp" data-full="../static/images/figs/case_1.webp"
+             width="1200" height="1249" loading="lazy" decoding="async" alt="案例：文字环境" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 数据集发布 ===== -->
+<section id="dataset" class="bg-soft">
+  <div class="container">
+    <div class="soon-card reveal">
+      <div class="soon-badge"><span class="pulse"></span>数据集 · 即将发布</div>
+      <h3>PEVA-Bench 将在 Hugging Face 上公开</h3>
+      <p>我们正在整理匿名化后的班级照片记录、专家标签和诊断标注，届时会和评测代码一起发布。</p>
+      <div class="soon-list">
+        <span>12,418 张匿名化照片</span>
+        <span>6,450 个专家标签</span>
+        <span>证据照片与最小充分证据集</span>
+        <span>对应到照片的视觉事实</span>
+        <span>12 对宽严成对标准</span>
+        <span>评测与 PAJ 代码</span>
+      </div>
+      <div class="btn-row" style="margin:0">
+        <a class="btn btn-light" href="https://github.com/QingyongHu/PEVA-Bench" target="_blank" rel="noopener">★ 在 GitHub 上 Star，第一时间收到更新</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 引用 ===== -->
+<section id="citation">
+  <div class="container narrow">
+    <div class="section-header reveal">
+      <p class="section-label">引用</p>
+      <h2 class="section-title">引用本文</h2>
+      <p class="section-subtitle">如果 PEVA-Bench 对你的研究有帮助，欢迎引用我们的论文。</p>
+    </div>
+    <div class="cite-card reveal">
+      <div class="cite-head">
+        <span>BibTeX</span>
+        <button class="copy-btn" id="copyBibtex" type="button">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>复制</span>
+        </button>
+      </div>
+<pre class="bibtex" id="bibtex"><span class="k">@inproceedings</span>{li2027seeing,
+  <span class="f">title</span>     = {<span class="v">Seeing Is Not Judging: Evidence-Grounded Evaluation of
+               Multimodal Models for Professional Preschool Environment Assessment</span>},
+  <span class="f">author</span>    = {<span class="v">Li, Xingming and Dai, Zhuoyan and Yu, Ying and Cheng, Yixuan and Huang, Runke</span>},
+  <span class="f">booktitle</span> = {<span class="v">International Conference on Learning Representations (ICLR)</span>},
+  <span class="f">year</span>      = {<span class="v">2027</span>}
+}</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 作者 ===== -->
+<section id="authors" class="bg-soft">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">作者</p>
+      <h2 class="section-title">研究团队</h2>
+    </div>
+    <div class="authors-grid">
+      <div class="author-card reveal"><div class="avatar" data-name="Xingming Li" data-grad="linear-gradient(135deg,#3b82c4,#1f4e8c)"></div><p class="author-name">Xingming Li</p><p class="author-affil">香港中文大学（深圳）</p></div>
+      <div class="author-card reveal d1"><div class="avatar" data-name="Zhuoyan Dai" data-grad="linear-gradient(135deg,#e8a33c,#d9822b)"></div><p class="author-name">Zhuoyan Dai</p><p class="author-affil">香港中文大学（深圳）</p></div>
+      <div class="author-card reveal d2"><div class="avatar" data-name="Ying Yu" data-grad="linear-gradient(135deg,#e06a4e,#b84a33)"></div><p class="author-name">Ying Yu</p><p class="author-affil">香港中文大学（深圳）</p></div>
+      <div class="author-card reveal d3"><div class="avatar" data-name="Yixuan Cheng" data-grad="linear-gradient(135deg,#4caf7a,#2e8b5a)"></div><p class="author-name">Yixuan Cheng</p><p class="author-affil">香港中文大学（深圳）</p></div>
+      <div class="author-card reveal d3"><div class="avatar" data-name="Runke Huang" data-grad="linear-gradient(135deg,#7b5ea7,#3b82c4)"></div><p class="author-name">Runke Huang</p><p class="author-affil">香港中文大学（深圳）</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 联系 ===== -->
+<section id="contact">
+  <div class="container narrow">
+    <div class="contact-card reveal">
+      <p>对论文、数据集有疑问，或者想在 AI 与学前教育方向合作，欢迎在 GitHub 上提 Issue，我们会尽快回复。</p>
+      <div class="contact-actions">
+        <a class="btn btn-dark" href="https://github.com/QingyongHu/PEVA-Bench/issues" target="_blank" rel="noopener">提交 Issue</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 访客地图 ===== -->
+<div class="visitor-map">
+  <p>全球访客</p>
+  <div class="map-box">
+    <!-- TODO: 粘贴与英文页相同的 mapmyvisitors 代码（注意使用 https://） -->
+  </div>
+</div>
+
+<!-- ===== 页脚 ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <strong style="color:var(--ink)">PEVA-Bench · 看得见，不等于判得准</strong>
+        <p>&copy; 2026 The Authors. 页面设计参考了 <a href="https://nerfies.github.io/" target="_blank" rel="noopener">Nerfies</a> 和 Academic Project Page Template。</p>
+      </div>
+      <div class="footer-links">
+        <a class="footer-chip" href="https://iclr.cc/" target="_blank" rel="noopener">ICLR 2027</a>
+        <a class="footer-chip" href="https://github.com/QingyongHu/PEVA-Bench" target="_blank" rel="noopener">GitHub</a>
+        <a class="footer-chip" href="../">English</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
