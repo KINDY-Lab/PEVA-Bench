@@ -1,0 +1,1303 @@
+[
+  {
+    "criterion_id": "criterion_001",
+    "item_id": "1",
+    "point_id": "1.1",
+    "item_name": "环境中的印刷文字与词语",
+    "rubric_text": "没有带有文字标签的图片对儿童可见。",
+    "domain": "round01_print",
+    "domain_name": "文字环境",
+    "is_negative": true,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "没有带有文字标签的图片对儿童可见"
+      }
+    ],
+    "scoring_rule": "A1",
+    "areas": [
+      "墙面及室内外展示（通用文字）",
+      "墙面及室内外展示（儿童作品）",
+      "阅读/图书区",
+      "书写区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_002",
+    "item_id": "1",
+    "point_id": "1.2",
+    "item_name": "环境中的印刷文字与词语",
+    "rubric_text": "环境中的文字与儿童或其班级活动无关。",
+    "domain": "round01_print",
+    "domain_name": "文字环境",
+    "is_negative": true,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "环境中的文字与儿童或其班级活动无关"
+      }
+    ],
+    "scoring_rule": "A1",
+    "areas": [
+      "墙面及室内外展示（通用文字）",
+      "墙面及室内外展示（儿童作品）",
+      "阅读/图书区",
+      "书写区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_003",
+    "item_id": "1",
+    "point_id": "3.1",
+    "item_name": "环境中的印刷文字与词语",
+    "rubric_text": "儿童能看到至少两幅带有对应文字标签的图片。",
+    "domain": "round01_print",
+    "domain_name": "文字环境",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "带有文字标签的图片对儿童可见"
+      },
+      {
+        "condition_id": "A2",
+        "text": "这些图片的文字标签与图片内容对应"
+      },
+      {
+        "condition_id": "A3",
+        "text": "同时符合上述可见性和图文对应要求的不同图片至少两幅"
+      }
+    ],
+    "scoring_rule": "A1 AND A2 AND A3",
+    "areas": [
+      "墙面及室内外展示（通用文字）",
+      "墙面及室内外展示（儿童作品）",
+      "阅读/图书区",
+      "书写区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_004",
+    "item_id": "1",
+    "point_id": "3.2",
+    "item_name": "环境中的印刷文字与词语",
+    "rubric_text": "儿童能方便地看到至少两个带有对应标签的物品，如标有名称的书包柜、姓名签或标注的容器。",
+    "domain": "round01_print",
+    "domain_name": "文字环境",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "带有标签的物品儿童能方便地看到，如标有名称的书包柜、姓名签或标注的容器"
+      },
+      {
+        "condition_id": "A2",
+        "text": "这些标签与所标注的物品对应"
+      },
+      {
+        "condition_id": "A3",
+        "text": "同时符合上述可见性和标签对应要求的不同物品至少两个"
+      }
+    ],
+    "scoring_rule": "A1 AND A2 AND A3",
+    "areas": [
+      "墙面及室内外展示（通用文字）",
+      "墙面及室内外展示（儿童作品）",
+      "阅读/图书区",
+      "书写区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_005",
+    "item_id": "1",
+    "point_id": "3.3",
+    "item_name": "环境中的印刷文字与词语",
+    "rubric_text": "可见显眼的环境文字，如欢迎牌或活动区域名称。",
+    "domain": "round01_print",
+    "domain_name": "文字环境",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "可见显眼的环境文字，如欢迎牌或活动区域名称"
+      }
+    ],
+    "scoring_rule": "A1",
+    "areas": [
+      "墙面及室内外展示（通用文字）",
+      "墙面及室内外展示（儿童作品）",
+      "阅读/图书区",
+      "书写区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_006",
+    "item_id": "1",
+    "point_id": "5.1",
+    "item_name": "环境中的印刷文字与词语",
+    "rubric_text": "至少五幅图片带有对应的文字标签，形成文字丰富的环境。",
+    "domain": "round01_print",
+    "domain_name": "文字环境",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "图片带有文字标签"
+      },
+      {
+        "condition_id": "A2",
+        "text": "这些文字标签与图片内容对应"
+      },
+      {
+        "condition_id": "A3",
+        "text": "符合上述要求的不同图片至少五幅，形成文字丰富的环境"
+      }
+    ],
+    "scoring_rule": "A1 AND A2 AND A3",
+    "areas": [
+      "墙面及室内外展示（通用文字）",
+      "墙面及室内外展示（儿童作品）",
+      "阅读/图书区",
+      "书写区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_007",
+    "item_id": "2",
+    "point_id": "1.1",
+    "item_name": "图书及读写区",
+    "rubric_text": "可见图书中超过50%已损坏。",
+    "domain": "round02_books_reading",
+    "domain_name": "图书与阅读",
+    "is_negative": true,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "可见图书中超过50%已损坏"
+      }
+    ],
+    "scoring_rule": "A1",
+    "areas": [
+      "阅读/图书区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_008",
+    "item_id": "2",
+    "point_id": "1.2",
+    "item_name": "图书及读写区",
+    "rubric_text": "对于记录中的班级年龄段，可辨识的图书中超过50%在内容、视觉复杂度或形式上不适合。",
+    "domain": "round02_books_reading",
+    "domain_name": "图书与阅读",
+    "is_negative": true,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "对于记录中的班级年龄段，可辨识的图书中超过50%在内容、视觉复杂度或形式上不适合"
+      }
+    ],
+    "scoring_rule": "A1",
+    "areas": [
+      "阅读/图书区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_009",
+    "item_id": "2",
+    "point_id": "3.1",
+    "item_name": "图书及读写区",
+    "rubric_text": "图书区包含至少两个图书类别，每个类别至少三本。类别包括图画书、科普书、儿歌和数学书。",
+    "domain": "round02_books_reading",
+    "domain_name": "图书与阅读",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "存在图书区"
+      },
+      {
+        "condition_id": "A2",
+        "text": "图书区内至少有两个图书类别，每个类别至少三本；类别包括图画书、科普书、儿歌和数学书"
+      }
+    ],
+    "scoring_rule": "A1 AND A2",
+    "areas": [
+      "阅读/图书区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_010",
+    "item_id": "2",
+    "point_id": "3.2",
+    "item_name": "图书及读写区",
+    "rubric_text": "有专门的图书区且儿童可方便进入。",
+    "domain": "round02_books_reading",
+    "domain_name": "图书与阅读",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "存在专门的图书区"
+      },
+      {
+        "condition_id": "A2",
+        "text": "儿童可方便进入该图书区"
+      }
+    ],
+    "scoring_rule": "A1 AND A2",
+    "areas": [
+      "阅读/图书区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_011",
+    "item_id": "2",
+    "point_id": "5.1",
+    "item_name": "图书及读写区",
+    "rubric_text": "儿童在图书区可取阅全部四类图书，每类至少三本。类别包括图画书、科普书、儿歌和数学书。",
+    "domain": "round02_books_reading",
+    "domain_name": "图书与阅读",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "图书区内的图书可供儿童取阅"
+      },
+      {
+        "condition_id": "A2",
+        "text": "图书区内图画书至少三本"
+      },
+      {
+        "condition_id": "A3",
+        "text": "图书区内科普书至少三本"
+      },
+      {
+        "condition_id": "A4",
+        "text": "图书区内儿歌书至少三本"
+      },
+      {
+        "condition_id": "A5",
+        "text": "图书区内数学书至少三本"
+      }
+    ],
+    "scoring_rule": "A1 AND A2 AND A3 AND A4 AND A5",
+    "areas": [
+      "阅读/图书区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_012",
+    "item_id": "2",
+    "point_id": "7.1",
+    "item_name": "图书及读写区",
+    "rubric_text": "图书区舒适，配有地毯、靠垫或座位；包含全部四类图书，每类至少三本，且图书在内容、风格和难度上各有不同。类别包括图画书、科普书、儿歌和数学书。",
+    "domain": "round02_books_reading",
+    "domain_name": "图书与阅读",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "图书区舒适，配有地毯、靠垫或座位"
+      },
+      {
+        "condition_id": "A2",
+        "text": "图书区内图画书至少三本"
+      },
+      {
+        "condition_id": "A3",
+        "text": "图书区内科普书至少三本"
+      },
+      {
+        "condition_id": "A4",
+        "text": "图书区内儿歌书至少三本"
+      },
+      {
+        "condition_id": "A5",
+        "text": "图书区内数学书至少三本"
+      },
+      {
+        "condition_id": "A6",
+        "text": "图书在内容上各有不同"
+      },
+      {
+        "condition_id": "A7",
+        "text": "图书在风格上各有不同"
+      },
+      {
+        "condition_id": "A8",
+        "text": "图书在难度上各有不同"
+      }
+    ],
+    "scoring_rule": "A1 AND A2 AND A3 AND A4 AND A5 AND A6 AND A7 AND A8",
+    "areas": [
+      "阅读/图书区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_013",
+    "item_id": "2",
+    "point_id": "7.3",
+    "item_name": "图书及读写区",
+    "rubric_text": "在图书区以外的至少两个教室区域有图书。",
+    "domain": "round02_books_reading",
+    "domain_name": "图书与阅读",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "图书区以外的教室区域有图书"
+      },
+      {
+        "condition_id": "A2",
+        "text": "有图书的图书区以外的教室区域至少两个"
+      }
+    ],
+    "scoring_rule": "A1 AND A2",
+    "areas": [
+      "阅读/图书区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_014",
+    "item_id": "3",
+    "point_id": "7.2",
+    "item_name": "成人和儿童一起阅读",
+    "rubric_text": "有支持儿童自主阅读或复述故事的材料，如录音资源、互动展示、手偶、故事袋或电脑活动。",
+    "domain": "round02_books_reading",
+    "domain_name": "图书与阅读",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "存在支持儿童自主阅读或复述故事的材料，如录音资源、互动展示、手偶、故事袋或电脑活动"
+      }
+    ],
+    "scoring_rule": "A1",
+    "areas": [
+      "阅读/图书区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_015",
+    "item_id": "5",
+    "point_id": "1.1",
+    "item_name": "书写萌发",
+    "rubric_text": "在儿童可触及的教室区域没有可见的萌发书写材料。",
+    "domain": "round03_writing",
+    "domain_name": "书写萌发",
+    "is_negative": true,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "在儿童可触及的教室区域没有可见的萌发书写材料"
+      }
+    ],
+    "scoring_rule": "A1",
+    "areas": [
+      "书写区",
+      "墙面及室内外展示（儿童作品）"
+    ]
+  },
+  {
+    "criterion_id": "criterion_016",
+    "item_id": "5",
+    "point_id": "1.2",
+    "item_name": "书写萌发",
+    "rubric_text": "没有展示实例呈现教师记录儿童口述话语。",
+    "domain": "round03_writing",
+    "domain_name": "书写萌发",
+    "is_negative": true,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "没有展示实例呈现教师记录儿童口述话语"
+      }
+    ],
+    "scoring_rule": "A1",
+    "areas": [
+      "书写区",
+      "墙面及室内外展示（儿童作品）"
+    ]
+  },
+  {
+    "criterion_id": "criterion_017",
+    "item_id": "5",
+    "point_id": "3.1",
+    "item_name": "书写萌发",
+    "rubric_text": "书写工具（如铅笔、马克笔或粉笔）可供儿童取用。",
+    "domain": "round03_writing",
+    "domain_name": "书写萌发",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "存在书写工具，如铅笔、马克笔或粉笔"
+      },
+      {
+        "condition_id": "A2",
+        "text": "这些书写工具可供儿童取用"
+      }
+    ],
+    "scoring_rule": "A1 AND A2",
+    "areas": [
+      "书写区",
+      "墙面及室内外展示（儿童作品）"
+    ]
+  },
+  {
+    "criterion_id": "criterion_018",
+    "item_id": "5",
+    "point_id": "3.2",
+    "item_name": "书写萌发",
+    "rubric_text": "纸张或其他适合书写的介质（如便签本、黑板或可擦写白板）可供儿童取用。",
+    "domain": "round03_writing",
+    "domain_name": "书写萌发",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "存在纸张或其他适合书写的介质，如便签本、黑板或可擦写白板"
+      },
+      {
+        "condition_id": "A2",
+        "text": "这些书写介质可供儿童取用"
+      }
+    ],
+    "scoring_rule": "A1 AND A2",
+    "areas": [
+      "书写区",
+      "墙面及室内外展示（儿童作品）"
+    ]
+  },
+  {
+    "criterion_id": "criterion_019",
+    "item_id": "5",
+    "point_id": "3.3",
+    "item_name": "书写萌发",
+    "rubric_text": "至少两处展示呈现了教师记录儿童的话语、数字、图画或标记。",
+    "domain": "round03_writing",
+    "domain_name": "书写萌发",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "展示中有教师记录儿童的话语、数字、图画或标记"
+      },
+      {
+        "condition_id": "A2",
+        "text": "呈现上述记录的展示至少两处"
+      }
+    ],
+    "scoring_rule": "A1 AND A2",
+    "areas": [
+      "书写区",
+      "墙面及室内外展示（儿童作品）"
+    ]
+  },
+  {
+    "criterion_id": "criterion_020",
+    "item_id": "5",
+    "point_id": "5.1",
+    "item_name": "书写萌发",
+    "rubric_text": "教室设有专门的萌发书写区并配备多种书写材料。",
+    "domain": "round03_writing",
+    "domain_name": "书写萌发",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "教室设有专门的萌发书写区"
+      },
+      {
+        "condition_id": "A2",
+        "text": "该区域配备多种书写材料"
+      }
+    ],
+    "scoring_rule": "A1 AND A2",
+    "areas": [
+      "书写区",
+      "墙面及室内外展示（儿童作品）"
+    ]
+  },
+  {
+    "criterion_id": "criterion_021",
+    "item_id": "5",
+    "point_id": "7.1",
+    "item_name": "书写萌发",
+    "rubric_text": "书写区除铅笔和纸张外，还有可辨识的主题及相应的材料，用于围绕主题的写画。",
+    "domain": "round03_writing",
+    "domain_name": "书写萌发",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "书写区有铅笔和纸张"
+      },
+      {
+        "condition_id": "A2",
+        "text": "书写区有可辨识的主题"
+      },
+      {
+        "condition_id": "A3",
+        "text": "书写区有与该主题相应、用于围绕主题写画的材料"
+      }
+    ],
+    "scoring_rule": "A1 AND A2 AND A3",
+    "areas": [
+      "书写区",
+      "墙面及室内外展示（儿童作品）"
+    ]
+  },
+  {
+    "criterion_id": "criterion_022",
+    "item_id": "5",
+    "point_id": "7.3",
+    "item_name": "书写萌发",
+    "rubric_text": "儿童的萌发书写作品被展示供他人观看；排除教师的抄写品。",
+    "domain": "round03_writing",
+    "domain_name": "书写萌发",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "存在儿童的萌发书写作品，教师的抄写品不计入"
+      },
+      {
+        "condition_id": "A2",
+        "text": "这些作品被展示供他人观看"
+      }
+    ],
+    "scoring_rule": "A1 AND A2",
+    "areas": [
+      "书写区",
+      "墙面及室内外展示（儿童作品）"
+    ]
+  },
+  {
+    "criterion_id": "criterion_023",
+    "item_id": "8",
+    "point_id": "1.2",
+    "item_name": "数数及其运用",
+    "rubric_text": "可用于数数活动的资源少于三种，如可数物体、数字书或游戏。",
+    "domain": "round04_math",
+    "domain_name": "数学",
+    "is_negative": true,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "可用于数数活动的资源少于三种，如可数物体、数字书或游戏"
+      }
+    ],
+    "scoring_rule": "A1",
+    "areas": [
+      "数学区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_024",
+    "item_id": "8",
+    "point_id": "3.3",
+    "item_name": "数数及其运用",
+    "rubric_text": "至少两种不同的数数资源可见且可用，如数字展示、可数物体、数数图书或游戏。",
+    "domain": "round04_math",
+    "domain_name": "数学",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "存在可见且可用的数数资源，如数字展示、可数物体、数数图书或游戏"
+      },
+      {
+        "condition_id": "A2",
+        "text": "这些数数资源至少有两种不同的类型"
+      }
+    ],
+    "scoring_rule": "A1 AND A2",
+    "areas": [
+      "数学区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_025",
+    "item_id": "8",
+    "point_id": "5.4",
+    "item_name": "数数及其运用",
+    "rubric_text": "专门的数学区包含数字游戏、可数物体和图书，供儿童自主取用。",
+    "domain": "round04_math",
+    "domain_name": "数学",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "存在专门的数学区"
+      },
+      {
+        "condition_id": "A2",
+        "text": "数学区内有数字游戏"
+      },
+      {
+        "condition_id": "A3",
+        "text": "数学区内有可数物体"
+      },
+      {
+        "condition_id": "A4",
+        "text": "数学区内有图书"
+      },
+      {
+        "condition_id": "A5",
+        "text": "上述材料放在儿童可自主取用的位置"
+      }
+    ],
+    "scoring_rule": "A1 AND A2 AND A3 AND A4 AND A5",
+    "areas": [
+      "数学区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_026",
+    "item_id": "9",
+    "point_id": "1.1",
+    "item_name": "理解及表述数字",
+    "rubric_text": "数学活动区域内没有可见或可方便取用的具体操作材料。",
+    "domain": "round04_math",
+    "domain_name": "数学",
+    "is_negative": true,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "数学活动区域内没有可见或可方便取用的具体操作材料"
+      }
+    ],
+    "scoring_rule": "A1",
+    "areas": [
+      "数学区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_027",
+    "item_id": "9",
+    "point_id": "1.3",
+    "item_name": "理解及表述数字",
+    "rubric_text": "书写数字或可数展示非常有限，且不易被儿童看到或触及。",
+    "domain": "round04_math",
+    "domain_name": "数学",
+    "is_negative": true,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "书写数字或可数展示非常有限"
+      },
+      {
+        "condition_id": "A2",
+        "text": "这些书写数字或可数展示不易被儿童看到或触及"
+      }
+    ],
+    "scoring_rule": "A1 AND A2",
+    "areas": [
+      "数学区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_028",
+    "item_id": "9",
+    "point_id": "3.1",
+    "item_name": "理解及表述数字",
+    "rubric_text": "至少五种不同的数学资源涵盖具体实物、图示表征（如图表）和抽象或数字表征，其中至少包含一种图示资源和一种抽象资源。",
+    "domain": "round04_math",
+    "domain_name": "数学",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "数学资源中有具体实物"
+      },
+      {
+        "condition_id": "A2",
+        "text": "数学资源中至少有一种图示资源，如图表"
+      },
+      {
+        "condition_id": "A3",
+        "text": "数学资源中至少有一种抽象或数字资源"
+      },
+      {
+        "condition_id": "A4",
+        "text": "不同的数学资源总计至少五种，其中包含上述图示资源和抽象资源"
+      }
+    ],
+    "scoring_rule": "A1 AND A2 AND A3 AND A4",
+    "areas": [
+      "数学区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_029",
+    "item_id": "9",
+    "point_id": "3.3",
+    "item_name": "理解及表述数字",
+    "rubric_text": "数字与其对应数量的物品并列展示，如数字1旁边是一个物品，数字2旁边是两个物品。",
+    "domain": "round04_math",
+    "domain_name": "数学",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "数字与一组物品并列展示"
+      },
+      {
+        "condition_id": "A2",
+        "text": "该组物品的数量与并列的数字相等，如数字1旁边是一个物品，数字2旁边是两个物品"
+      }
+    ],
+    "scoring_rule": "A1 AND A2",
+    "areas": [
+      "数学区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_030",
+    "item_id": "11a",
+    "point_id": "3.1",
+    "item_name": "数字活动-形状",
+    "rubric_text": "至少两种代表不同形状的物品或材料对儿童可见且可取用。",
+    "domain": "round04_math",
+    "domain_name": "数学",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "存在代表不同形状的物品或材料"
+      },
+      {
+        "condition_id": "A2",
+        "text": "这些物品或材料对儿童可见且可取用"
+      },
+      {
+        "condition_id": "A3",
+        "text": "符合上述要求的物品或材料至少两种"
+      }
+    ],
+    "scoring_rule": "A1 AND A2 AND A3",
+    "areas": [
+      "数学区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_031",
+    "item_id": "11b",
+    "point_id": "3.1",
+    "item_name": "数字活动-分类配对及比较",
+    "rubric_text": "至少两种可用于分类、比较或配对的物品或材料对儿童可见且可取用。",
+    "domain": "round04_math",
+    "domain_name": "数学",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "存在可用于分类、比较或配对的物品或材料"
+      },
+      {
+        "condition_id": "A2",
+        "text": "这些物品或材料对儿童可见且可取用"
+      },
+      {
+        "condition_id": "A3",
+        "text": "符合上述要求的物品或材料至少两种"
+      }
+    ],
+    "scoring_rule": "A1 AND A2 AND A3",
+    "areas": [
+      "数学区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_032",
+    "item_id": "11c",
+    "point_id": "1.2",
+    "item_name": "数字活动-数感/瞬时认数(新)",
+    "rubric_text": "支持儿童数感的资源少于两种。",
+    "domain": "round04_math",
+    "domain_name": "数学",
+    "is_negative": true,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "支持儿童数感的资源少于两种"
+      }
+    ],
+    "scoring_rule": "A1",
+    "areas": [
+      "数学区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_033",
+    "item_id": "11c",
+    "point_id": "3.1",
+    "item_name": "数字活动-数感/瞬时认数(新)",
+    "rubric_text": "至少有一种可见资源支持成组数量的数感，如按2、3、4、5或10成组排列的物品、小数量物品的图片、或五格框、十格框和计数条。",
+    "domain": "round04_math",
+    "domain_name": "数学",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "至少有一种可见资源支持成组数量的数感，如按2、3、4、5或10成组排列的物品、小数量物品的图片、或五格框、十格框和计数条"
+      }
+    ],
+    "scoring_rule": "A1",
+    "areas": [
+      "数学区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_034",
+    "item_id": "12",
+    "point_id": "1.1",
+    "item_name": "自然材料",
+    "rubric_text": "室内可取用的自然材料少于三种。",
+    "domain": "round05_natural_materials",
+    "domain_name": "自然材料",
+    "is_negative": true,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "室内可取用的自然材料少于三种"
+      }
+    ],
+    "scoring_rule": "A1",
+    "areas": [
+      "室内自然材料",
+      "户外环境/户外自然材料"
+    ]
+  },
+  {
+    "criterion_id": "criterion_035",
+    "item_id": "12",
+    "point_id": "3.1",
+    "item_name": "自然材料",
+    "rubric_text": "室内至少有五个类别的自然材料对儿童可见且可取用。",
+    "domain": "round05_natural_materials",
+    "domain_name": "自然材料",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "室内存在自然材料"
+      },
+      {
+        "condition_id": "A2",
+        "text": "这些自然材料对儿童可见且可取用"
+      },
+      {
+        "condition_id": "A3",
+        "text": "符合上述要求的自然材料至少五个类别"
+      }
+    ],
+    "scoring_rule": "A1 AND A2 AND A3",
+    "areas": [
+      "室内自然材料",
+      "户外环境/户外自然材料"
+    ]
+  },
+  {
+    "criterion_id": "criterion_036",
+    "item_id": "12",
+    "point_id": "3.2",
+    "item_name": "自然材料",
+    "rubric_text": "户外至少有五个类别的自然材料对儿童可见且可取用，如树木、草地、蔬菜或动物。",
+    "domain": "round05_natural_materials",
+    "domain_name": "自然材料",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "户外存在自然材料，如树木、草地、蔬菜或动物"
+      },
+      {
+        "condition_id": "A2",
+        "text": "这些自然材料对儿童可见且可取用"
+      },
+      {
+        "condition_id": "A3",
+        "text": "符合上述要求的自然材料至少五个类别"
+      }
+    ],
+    "scoring_rule": "A1 AND A2 AND A3",
+    "areas": [
+      "室内自然材料",
+      "户外环境/户外自然材料"
+    ]
+  },
+  {
+    "criterion_id": "criterion_037",
+    "item_id": "12",
+    "point_id": "5.1",
+    "item_name": "自然材料",
+    "rubric_text": "至少有一处展示实例利用自然材料说明具体概念，而非仅作装饰。",
+    "domain": "round05_natural_materials",
+    "domain_name": "自然材料",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "存在利用自然材料的展示实例"
+      },
+      {
+        "condition_id": "A2",
+        "text": "该展示利用自然材料说明具体概念，而非仅作装饰"
+      }
+    ],
+    "scoring_rule": "A1 AND A2",
+    "areas": [
+      "室内自然材料",
+      "户外环境/户外自然材料"
+    ]
+  },
+  {
+    "criterion_id": "criterion_038",
+    "item_id": "12",
+    "point_id": "7.3",
+    "item_name": "自然材料",
+    "rubric_text": "至少有一处展示将自然物体的近距离观察与儿童的绘画联系起来。",
+    "domain": "round05_natural_materials",
+    "domain_name": "自然材料",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "至少有一处展示体现对自然物体的近距离观察"
+      },
+      {
+        "condition_id": "A2",
+        "text": "该展示将这种观察与儿童的绘画联系起来"
+      }
+    ],
+    "scoring_rule": "A1 AND A2",
+    "areas": [
+      "室内自然材料",
+      "户外环境/户外自然材料"
+    ]
+  },
+  {
+    "criterion_id": "criterion_039",
+    "item_id": "13",
+    "point_id": "1.1",
+    "item_name": "自然科学区",
+    "rubric_text": "没有科学材料、陈列品、图书或活动的证据。",
+    "domain": "round06_science",
+    "domain_name": "自然科学",
+    "is_negative": true,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "没有科学材料、陈列品、图书或活动的证据"
+      }
+    ],
+    "scoring_rule": "A1",
+    "areas": [
+      "科学区",
+      "室内自然材料",
+      "户外环境/户外自然材料"
+    ]
+  },
+  {
+    "criterion_id": "criterion_040",
+    "item_id": "13",
+    "point_id": "3.1",
+    "item_name": "自然科学区",
+    "rubric_text": "至少两种科学物品（如磁铁或手持放大镜）对儿童可见且可取用。",
+    "domain": "round06_science",
+    "domain_name": "自然科学",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "存在科学物品，如磁铁或手持放大镜"
+      },
+      {
+        "condition_id": "A2",
+        "text": "这些科学物品对儿童可见且可取用"
+      },
+      {
+        "condition_id": "A3",
+        "text": "符合上述要求的科学物品至少两种"
+      }
+    ],
+    "scoring_rule": "A1 AND A2 AND A3",
+    "areas": [
+      "科学区",
+      "室内自然材料",
+      "户外环境/户外自然材料"
+    ]
+  },
+  {
+    "criterion_id": "criterion_041",
+    "item_id": "13",
+    "point_id": "3.2",
+    "item_name": "自然科学区",
+    "rubric_text": "有陈列品表现自然界的变化或将户外引入室内，如展示季节变化。",
+    "domain": "round06_science",
+    "domain_name": "自然科学",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "存在陈列品"
+      },
+      {
+        "condition_id": "A2",
+        "text": "该陈列品表现自然界的变化或将户外引入室内，如展示季节变化"
+      }
+    ],
+    "scoring_rule": "A1 AND A2",
+    "areas": [
+      "科学区",
+      "室内自然材料",
+      "户外环境/户外自然材料"
+    ]
+  },
+  {
+    "criterion_id": "criterion_042",
+    "item_id": "13",
+    "point_id": "3.3",
+    "item_name": "自然科学区",
+    "rubric_text": "有陈列品传达关于周围世界的明确科学概念，如人体或蝴蝶生命周期。",
+    "domain": "round06_science",
+    "domain_name": "自然科学",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "存在陈列品"
+      },
+      {
+        "condition_id": "A2",
+        "text": "该陈列品传达关于周围世界的明确科学概念，如人体或蝴蝶生命周期"
+      }
+    ],
+    "scoring_rule": "A1 AND A2",
+    "areas": [
+      "科学区",
+      "室内自然材料",
+      "户外环境/户外自然材料"
+    ]
+  },
+  {
+    "criterion_id": "criterion_043",
+    "item_id": "13",
+    "point_id": "5.1",
+    "item_name": "自然科学区",
+    "rubric_text": "至少五种科学材料对儿童可见且可取用，如用于探索浮沉的漏斗、容器或管子。",
+    "domain": "round06_science",
+    "domain_name": "自然科学",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "存在科学材料，如用于探索浮沉的漏斗、容器或管子"
+      },
+      {
+        "condition_id": "A2",
+        "text": "这些科学材料对儿童可见且可取用"
+      },
+      {
+        "condition_id": "A3",
+        "text": "符合上述要求的科学材料至少五种"
+      }
+    ],
+    "scoring_rule": "A1 AND A2 AND A3",
+    "areas": [
+      "科学区",
+      "室内自然材料",
+      "户外环境/户外自然材料"
+    ]
+  },
+  {
+    "criterion_id": "criterion_044",
+    "item_id": "13",
+    "point_id": "5.2",
+    "item_name": "自然科学区",
+    "rubric_text": "物品按科学属性分类而非仅按颜色，如能否滚动、伸展或弹跳，或是塑料、金属还是天然材质。",
+    "domain": "round06_science",
+    "domain_name": "自然科学",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "物品被分类摆放"
+      },
+      {
+        "condition_id": "A2",
+        "text": "分类依据是科学属性而非仅按颜色，如能否滚动、伸展或弹跳，或是塑料、金属还是天然材质"
+      }
+    ],
+    "scoring_rule": "A1 AND A2",
+    "areas": [
+      "科学区",
+      "室内自然材料",
+      "户外环境/户外自然材料"
+    ]
+  },
+  {
+    "criterion_id": "criterion_045",
+    "item_id": "13",
+    "point_id": "5.3",
+    "item_name": "自然科学区",
+    "rubric_text": "除故事书外，至少有四本科学参考书或其他科学主题印刷资源。",
+    "domain": "round06_science",
+    "domain_name": "自然科学",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "除故事书外，存在科学参考书或其他科学主题印刷资源"
+      },
+      {
+        "condition_id": "A2",
+        "text": "这些科学参考书或科学主题印刷资源至少四本"
+      }
+    ],
+    "scoring_rule": "A1 AND A2",
+    "areas": [
+      "科学区",
+      "室内自然材料",
+      "户外环境/户外自然材料"
+    ]
+  },
+  {
+    "criterion_id": "criterion_046",
+    "item_id": "13",
+    "point_id": "7.1",
+    "item_name": "自然科学区",
+    "rubric_text": "至少五种科学材料对儿童可见且可取用。可见到种类广泛的专业化、主题相关的科学器材，如有色透镜和调色工具、棱镜和灯箱、或电池和电线。",
+    "domain": "round06_science",
+    "domain_name": "自然科学",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "至少五种科学材料对儿童可见且可取用"
+      },
+      {
+        "condition_id": "A2",
+        "text": "可见种类广泛的科学器材"
+      },
+      {
+        "condition_id": "A3",
+        "text": "这些器材是专业化的科学器材，如有色透镜和调色工具、棱镜和灯箱、或电池和电线"
+      },
+      {
+        "condition_id": "A4",
+        "text": "这些器材与特定主题相关"
+      }
+    ],
+    "scoring_rule": "A1 AND A2 AND A3 AND A4",
+    "areas": [
+      "科学区",
+      "室内自然材料",
+      "户外环境/户外自然材料"
+    ]
+  },
+  {
+    "criterion_id": "criterion_047",
+    "item_id": "13",
+    "point_id": "7.2",
+    "item_name": "自然科学区",
+    "rubric_text": "教室内可见四种形式的科学参考材料：图片、海报或陈列品；图书；图表；照片。",
+    "domain": "round06_science",
+    "domain_name": "自然科学",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "教室内可见图片、海报或陈列品形式的科学参考材料"
+      },
+      {
+        "condition_id": "A2",
+        "text": "教室内可见图书形式的科学参考材料"
+      },
+      {
+        "condition_id": "A3",
+        "text": "教室内可见图表形式的科学参考材料"
+      },
+      {
+        "condition_id": "A4",
+        "text": "教室内可见照片形式的科学参考材料"
+      }
+    ],
+    "scoring_rule": "A1 AND A2 AND A3 AND A4",
+    "areas": [
+      "科学区",
+      "室内自然材料",
+      "户外环境/户外自然材料"
+    ]
+  },
+  {
+    "criterion_id": "criterion_048",
+    "item_id": "13",
+    "point_id": "7.4",
+    "item_name": "自然科学区",
+    "rubric_text": "科学区以外也有科学材料，如户外或主题性角色扮演区。",
+    "domain": "round06_science",
+    "domain_name": "自然科学",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "存在科学区以外的区域，如户外或主题性角色扮演区"
+      },
+      {
+        "condition_id": "A2",
+        "text": "该区域有科学材料"
+      }
+    ],
+    "scoring_rule": "A1 AND A2",
+    "areas": [
+      "科学区",
+      "室内自然材料",
+      "户外环境/户外自然材料"
+    ]
+  },
+  {
+    "criterion_id": "criterion_049",
+    "item_id": "14",
+    "point_id": "1.4",
+    "item_name": "发展科学思维和科学过程",
+    "rubric_text": "托盘游戏或桌面游戏中使用的材料缺乏可识别的科学属性、分类依据或探索功能。",
+    "domain": "round06_science",
+    "domain_name": "自然科学",
+    "is_negative": true,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "托盘游戏或桌面游戏中使用的材料缺乏可识别的科学属性、分类依据或探索功能"
+      }
+    ],
+    "scoring_rule": "A1",
+    "areas": [
+      "科学区"
+    ]
+  },
+  {
+    "criterion_id": "criterion_050",
+    "item_id": "15b",
+    "point_id": "3.3",
+    "item_name": "生命过程科学活动",
+    "rubric_text": "室内或户外有生物，如植物、鱼或蜗牛。",
+    "domain": "round06_science",
+    "domain_name": "自然科学",
+    "is_negative": false,
+    "atomic_conditions": [
+      {
+        "condition_id": "A1",
+        "text": "室内或户外有生物，如植物、鱼或蜗牛"
+      }
+    ],
+    "scoring_rule": "A1",
+    "areas": [
+      "科学区",
+      "室内自然材料",
+      "户外环境/户外自然材料"
+    ]
+  }
+]

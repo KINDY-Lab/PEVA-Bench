@@ -1,0 +1,62 @@
+[
+  {
+    "pair_id": "pair_01",
+    "loose": "criterion_001",
+    "strict": "criterion_003"
+  },
+  {
+    "pair_id": "pair_02",
+    "loose": "criterion_001",
+    "strict": "criterion_006"
+  },
+  {
+    "pair_id": "pair_03",
+    "loose": "criterion_003",
+    "strict": "criterion_006"
+  },
+  {
+    "pair_id": "pair_04",
+    "loose": "criterion_009",
+    "strict": "criterion_011"
+  },
+  {
+    "pair_id": "pair_05",
+    "loose": "criterion_009",
+    "strict": "criterion_012"
+  },
+  {
+    "pair_id": "pair_06",
+    "loose": "criterion_011",
+    "strict": "criterion_012"
+  },
+  {
+    "pair_id": "pair_07",
+    "loose": "criterion_016",
+    "strict": "criterion_019"
+  },
+  {
+    "pair_id": "pair_08",
+    "loose": "criterion_020",
+    "strict": "criterion_021"
+  },
+  {
+    "pair_id": "pair_09",
+    "loose": "criterion_034",
+    "strict": "criterion_035"
+  },
+  {
+    "pair_id": "pair_10",
+    "loose": "criterion_040",
+    "strict": "criterion_043"
+  },
+  {
+    "pair_id": "pair_11",
+    "loose": "criterion_040",
+    "strict": "criterion_046"
+  },
+  {
+    "pair_id": "pair_12",
+    "loose": "criterion_043",
+    "strict": "criterion_046"
+  }
+]
