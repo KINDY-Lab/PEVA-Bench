@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href=""><img src="https://img.shields.io/badge/arXiv-Paper-red" alt="arXiv"></a>
+  <a href="https://arxiv.org/abs/2612.34281"><img src="https://img.shields.io/badge/arXiv-2612.34281-red" alt="arXiv"></a>
   <a href="https://kindy-lab.github.io/PEVA-Bench/"><img src="https://img.shields.io/badge/Project-Page-brightgreen" alt="Project Page"></a>
   <a href=""><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dataset-orange" alt="Hugging Face"></a>
   <img src="https://img.shields.io/badge/ICLR-2027-blue" alt="ICLR 2027">
